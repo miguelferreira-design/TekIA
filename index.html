@@ -677,7 +677,7 @@ function lobby(){
   const W=[6,5,4,3,2,1,0].map(k=>{const d=new Date(Date.now()-k*864e5),s=d.toISOString().slice(0,10);return `<span class="${S.dl.includes(s)?"on":""}">${"DSTQQSS"[d.getDay()]}</span>`}).join("");
   const B=[["🌟","Primeiro passo","1 aula",S.done.length>=1],["🔥","Em chamas","3 dias seguidos",(S.streak||1)>=3],["📚","Meio caminho","5 aulas",S.done.length>=5],["🤝","Social","1 amigo",S.friends.length>=1],["⚡","Nível 3","200 XP",S.xp>=200],["🏆","Mestre","10 aulas",S.done.length>=10]];
   const tour="";
-  app.innerHTML=`<div class="top"><div class="av">${esc(S.u.nome.trim()[0].toUpperCase())}</div><div><h1 style="font-size:1.4rem">Oi, ${esc(S.u.nome.trim().split(" ")[0])} 👋</h1><div class="muted">Vamos estudar hoje?</div></div><div class="lv">Nível ${lvl()}</div></div>
+  app.innerHTML=`<div class="top"><div class="av">${esc(S.u.nome.trim()[0].toUpperCase())}</div><div><h1 style="font-size:1.4rem">Oi, ${esc(S.u.nome.trim().split(" ")[0])} 👋 <span style="font-size:.6rem;font-weight:800;letter-spacing:.08em;vertical-align:middle;padding:3px 7px;border-radius:99px;background:linear-gradient(135deg,#5b8cff,#8a5bff);color:#fff">BETA</span></h1><div class="muted">Vamos estudar hoje?</div></div><div class="lv">Nível ${lvl()}</div></div>
   <div style="height:14px"></div>${tour}
   <div class="hero"><div class="muted" style="color:#B9C4DB">Seu progresso</div><div class="xp">${S.xp} XP</div><div>Faltam ${100-p} XP para o nível ${lvl()+1}</div>
   <div class="pbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>
@@ -851,17 +851,21 @@ function pratica(){
   ["rn","s1","s2"].forEach(i=>$("#"+i).oninput=orc);["pm","tx","an"].forEach(i=>$("#"+i).oninput=jur);
   orc();jur();
 }
-const planCard=(k,p)=>{const cur=(S.plano||"gratis")===k;return `<div class="card plan ${cur?"cur":""} ${k==="familia"?"best":""}"><div class="gt"><h3>${p.n}${k==="familia"?" ⭐":""}</h3><b>${p.pr?"R$ "+p.pr+"/mês":"Grátis"}</b></div><ul class="ul"><li>⏱️ ${fmt(p.min)} de aula por dia</li><li>${p.q}</li><li class="muted">Mais privilégios em breve</li></ul><button class="ghost full" data-p="${k}" disabled>${cur?"Plano atual":"Em breve"}</button></div>`};
+const VENDAS=true; // vira true quando a Kiwify estiver liberada e o webhook ligado
+const KW={basica:"https://pay.kiwify.com.br/R3lBpkd",experiente:"https://pay.kiwify.com.br/cuqKSna",familia:"https://pay.kiwify.com.br/kRVG5qz"};
+const assinar=k=>{const u=S&&S.u||{};const q=new URLSearchParams();if(u.email)q.set("email",u.email);if(u.nome)q.set("name",u.nome);window.open(KW[k]+"?"+q.toString(),"_blank","noopener")};
+const planCard=(k,p)=>{const cur=(S.plano||"gratis")===k;return `<div class="card plan ${cur?"cur":""} ${k==="familia"?"best":""}"><div class="gt"><h3>${p.n}${k==="familia"?" ⭐":""}</h3><b>${p.pr?"R$ "+p.pr+"/mês":"Grátis"}</b></div><ul class="ul"><li>⏱️ ${fmt(p.min)} de aula por dia</li><li>${p.q}</li><li class="muted">Mais privilégios em breve</li></ul>${cur?`<button class="ghost full" disabled>Plano atual</button>`:(VENDAS&&KW[k]?`<button class="alt full" data-p="${k}">Quero o ${p.n}</button>`:`<button class="ghost full" disabled>${k==="gratis"?"Plano grátis":"Em breve"}</button>`)}</div>`};
 function perfil(){
   const u=S.u,tot=Math.floor(Object.values(S.m).reduce((a,b)=>a+b,0)/60);
   app.innerHTML=`<div class="top"><div class="av">${esc(u.nome.trim()[0].toUpperCase())}</div><div><h1 style="font-size:1.4rem">${esc(u.nome)}</h1><div class="muted">@${esc(u.nick)} · ${esc(u.cidade)}, ${esc(u.estado)}</div></div></div>
   <div class="stats3" style="margin-top:16px"><div class="card"><b>${lvl()}</b><span class="muted">nível</span></div><div class="card"><b>${tot}</b><span class="muted">min estudados</span></div><div class="card"><b>${S.done.length}/10</b><span class="muted">aulas</span></div></div>
   <div class="sec" id="planos"><h2>Planos</h2><p class="muted">Seu plano atual: <b>${plan().n}</b> · ${fmt(plan().min)} por dia. Escolha o que combina com você.</p></div>
   ${Object.entries(PLANS).map(([k,p])=>planCard(k,p)).join("")}
-  <p class="muted">Os planos pagos ainda não estão à venda. Por enquanto, todas as contas começam no Grátis.</p>
+  <p class="muted">${VENDAS?"O TekAi está em BETA: os planos já estão à venda. Pague com Pix ou cartão. Use o mesmo e-mail da sua conta no "+NAME+" ("+esc(u.email)+"), senão o plano não é liberado. Depois de pagar, volte e recarregue a página.":"Os planos pagos ainda não estão à venda. Por enquanto, todas as contas começam no Grátis."}</p>
   <div class="card"><h2>Configurações</h2><label class="chk"><input type="checkbox" id="vzc" ${S.voz!==false?"checked":""}><span>O professor fala as respostas em voz alta</span></label></div>
   <div class="card"><h2>Seus dados</h2><div class="kv"><span>E-mail</span><span>${esc(u.email)}</span></div><div class="kv"><span>Telefone</span><span>${esc(u.tel)}</span></div><div class="kv"><span>País</span><span>${esc(u.pais)}</span></div><div class="kv"><span>Nascimento</span><span>${esc(u.nasc)}</span></div></div>
   <button class="ghost full" id="rv2" type="button">▶ Ver a apresentação do Atlas</button><button class="ghost full" id="rs">Sair da conta</button>`;
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>assinar(b.dataset.p));
   $("#vzc").onchange=e=>{S.voz=e.target.checked;save()};
   $("#rv2").onclick=()=>bindTour(true);
   $("#rs").onclick=sair;

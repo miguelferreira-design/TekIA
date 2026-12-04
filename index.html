@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>TekAi — aprenda dinheiro, negócios e IA</title>
+<title>TekAI — aprenda dinheiro, negócios e IA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F2937'/%3E%3Cpath d='M32 8C34 24 40 30 56 32C40 34 34 40 32 56C30 40 24 34 8 32C24 30 30 24 32 8Z' fill='%23C3CAD6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
@@ -225,7 +225,7 @@ input:focus,select:focus{border-color:#4F86FF;box-shadow:0 0 0 3px rgba(79,134,2
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const NAME="TekAi";
+const NAME="TekAI";
 const SB_URL="https://mvgqsrdwwivlnrprruxf.supabase.co",SB_KEY="sb_publishable_R0HggDLNBXmJFtSGxi5yuw_IufufXqV";
 let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1F2937"/><path d="M32 8C34 24 40 30 56 32C40 34 34 40 32 56C30 40 24 34 8 32C24 30 30 24 32 8Z" fill="#C3CAD6"/><circle cx="49" cy="15" r="3.2" fill="#12B886"/></svg>`;
@@ -861,7 +861,7 @@ function perfil(){
   <div class="stats3" style="margin-top:16px"><div class="card"><b>${lvl()}</b><span class="muted">nível</span></div><div class="card"><b>${tot}</b><span class="muted">min estudados</span></div><div class="card"><b>${S.done.length}/10</b><span class="muted">aulas</span></div></div>
   <div class="sec" id="planos"><h2>Planos</h2><p class="muted">Seu plano atual: <b>${plan().n}</b> · ${fmt(plan().min)} por dia. Escolha o que combina com você.</p></div>
   ${Object.entries(PLANS).map(([k,p])=>planCard(k,p)).join("")}
-  <p class="muted">${VENDAS?"O TekAi está em BETA: os planos já estão à venda. Pague com Pix ou cartão. Use o mesmo e-mail da sua conta no "+NAME+" ("+esc(u.email)+"), senão o plano não é liberado. Depois de pagar, volte e recarregue a página.":"Os planos pagos ainda não estão à venda. Por enquanto, todas as contas começam no Grátis."}</p>
+  <p class="muted">${VENDAS?"O TekAI está em BETA: os planos já estão à venda. Pague com Pix ou cartão. Use o mesmo e-mail da sua conta no "+NAME+" ("+esc(u.email)+"), senão o plano não é liberado. Depois de pagar, volte e recarregue a página.":"Os planos pagos ainda não estão à venda. Por enquanto, todas as contas começam no Grátis."}</p>
   <div class="card"><h2>Configurações</h2><label class="chk"><input type="checkbox" id="vzc" ${S.voz!==false?"checked":""}><span>O professor fala as respostas em voz alta</span></label></div>
   <div class="card"><h2>Seus dados</h2><div class="kv"><span>E-mail</span><span>${esc(u.email)}</span></div><div class="kv"><span>Telefone</span><span>${esc(u.tel)}</span></div><div class="kv"><span>País</span><span>${esc(u.pais)}</span></div><div class="kv"><span>Nascimento</span><span>${esc(u.nasc)}</span></div></div>
   <button class="ghost full" id="rv2" type="button">▶ Ver a apresentação do Atlas</button><button class="ghost full" id="rs">Sair da conta</button>`;

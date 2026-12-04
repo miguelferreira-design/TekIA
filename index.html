@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>TekAi — aprenda dinheiro, negócios e IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F2937'/%3E%3Cpath d='M32 8C34 24 40 30 56 32C40 34 34 40 32 56C30 40 24 34 8 32C24 30 30 24 32 8Z' fill='%23C3CAD6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000000;--card:#111214;--ink:#F3F4F6;--dark:#1A1C21;--muted:#9AA1AD;--acc:#E5E7EB;--onacc:#0B0B0C;--acc2:#C3CAD6;--mint:#2DD4A0;--coral:#FF6B6B;--violet:#8B7CFF;--line:#2A2D33;--r:20px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+main{max-width:540px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 120px}
+h1{font-size:1.75rem;line-height:1.15;margin:0 0 4px;font-weight:800}
+h2{font-size:1.1rem;margin:0 0 4px;font-weight:800}
+h3{margin:0;font-size:1rem}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:.9rem}
+.sec{margin:22px 0 10px}
+.sec p{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:.9rem}
+input,select{width:100%;padding:13px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.9rem;font-weight:400}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+button{font:inherit;font-weight:800;border:0;border-bottom:4px solid rgba(0,0,0,.35);border-radius:16px;padding:13px 18px;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s}
+button:active:not(:disabled){transform:translateY(3px)}
+button:disabled{opacity:.5}
+.alt{background:var(--acc);color:var(--onacc);border-bottom-color:#8B93A1}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px}
+.sm{padding:8px 14px;font-size:.9rem;margin-bottom:12px}
+.full{width:100%;margin-top:12px}
+.err{color:var(--coral);font-weight:700;font-size:.9rem;margin-top:8px}
+.ok{color:var(--mint);font-weight:800}
+.row3{display:grid;grid-template-columns:.9fr 1.5fr 1.1fr;gap:8px}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:#E5E7EB}
+.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
+.pbar{display:block;height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .4s}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--mint) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:1.6rem}
+.top{display:flex;gap:14px;align-items:center}
+.av{width:54px;height:54px;border-radius:18px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:800;font-size:1.5rem;flex:none}
+.lv{margin-left:auto;background:var(--dark);color:var(--acc2);padding:6px 12px;border-radius:99px;font-weight:800;font-size:.85rem;white-space:nowrap}
+.hero{background:var(--dark);color:#fff;border-radius:26px;padding:20px;margin-bottom:12px}
+.hero .xp{font-size:3.3rem;font-weight:800;line-height:1;color:var(--acc2)}
+.hero .pbar{background:rgba(255,255,255,.18)}.hero .pbar i{background:var(--acc2)}
+.chip{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-weight:700;font-size:.88rem}
+.week{display:flex;gap:7px;margin-top:12px}
+.week span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-weight:800;font-size:.8rem}
+.week span.on{background:var(--acc2);color:#101B33}
+.mission{border:2px solid var(--acc)}
+.goal{padding:10px 0;border-top:1px solid var(--line)}.goal:first-of-type{border-top:0}
+.gt{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa button{flex-direction:column;align-items:flex-start;text-align:left;padding:14px;gap:2px;font-size:1rem}
+.qa span{font-size:1.7rem}.qa small{font-weight:400;color:var(--muted);font-size:.78rem}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{text-align:center;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:.8rem;font-weight:700}
+.badge span{font-size:1.8rem;display:block}.badge small{display:block;font-weight:400;color:var(--muted)}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.tour li{margin-bottom:6px}
+.lesson{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom-width:4px;border-radius:var(--r);padding:12px 14px;margin-bottom:10px;font-weight:400}
+.lesson>div{flex:1}.lesson b{display:block;font-weight:800}
+.lesson small{color:var(--muted);display:block}
+.st{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:800;background:var(--line);color:var(--ink)}
+.st.go{background:var(--acc);color:var(--onacc)}.st.dn{background:var(--mint);color:#04130E}
+.ul{margin:8px 0 0;padding-left:20px}.ul li{margin-bottom:6px}
+.stats3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.stats3 .card{margin:0;padding:12px;text-align:center}.stats3 b{display:block;font-size:1.3rem}
+.msgs{margin-top:10px}
+.msg{padding:11px 14px;border-radius:18px;margin-bottom:8px;white-space:pre-wrap;max-width:88%}
+.msg.a{background:var(--card);border:1px solid var(--line)}
+.msg.u{background:var(--acc);color:var(--onacc);margin-left:auto}
+.msg.s{background:var(--mint);color:#04130E;font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.chip2{white-space:nowrap;padding:8px 14px;font-size:.85rem;border-bottom-width:3px}
+.cf{display:flex;gap:8px;margin-top:10px}.cf input{flex:1}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;background:var(--bg);color:var(--ink);border:2px solid var(--line);justify-content:flex-start}
+.opt.good{background:var(--mint);color:#04130E;border-color:var(--mint)}
+.opt.bad{background:var(--coral);color:#1A0505;border-color:var(--coral)}
+.myid{font-size:1.8rem;font-weight:800;letter-spacing:.05em;color:var(--acc)}
+.friend{padding:10px 0;border-top:1px solid var(--line);font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}.kv span:first-child{color:var(--muted)}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--card);border-top:1px solid var(--line)}
+#tabs button{flex:1;max-width:110px;flex-direction:column;gap:3px;font-size:.72rem;background:transparent;color:var(--muted);padding:8px 4px;border:0;border-radius:14px}
+#tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-current=true]{background:#272A31;color:#fff}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-90px);background:var(--dark);color:var(--acc2);border:1px solid var(--line);padding:10px 18px;border-radius:99px;font-weight:800;transition:transform .3s;z-index:9;white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
+.plan.cur{border:2px solid var(--mint)}.plan.best{border:2px solid var(--acc)}
+.up{border:2px solid var(--violet)}
+.mrow{display:flex;gap:12px;align-items:flex-end}
+.mpipo{flex:none;animation:bob 2.6s ease-in-out infinite}
+.bubble{position:relative;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:.98rem}
+.bubble:before{content:"";position:absolute;left:-7px;bottom:22px;width:12px;height:12px;background:var(--bg);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+#pov{position:fixed;inset:0;z-index:20;background:linear-gradient(to top,rgba(0,0,0,.94) 0,rgba(0,0,0,.8) 55%,rgba(0,0,0,.3) 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px);animation:pfade .4s both}
+#pov .pbig>div{animation:bob 2.6s ease-in-out infinite}
+#pov .pbig.first{animation:penter .9s cubic-bezier(.2,1.3,.4,1) both}
+#pov .pbig.inl{animation:pinl .55s cubic-bezier(.2,1.4,.4,1) both}
+#pov .pbig.inr{animation:pinr .55s cubic-bezier(.2,1.4,.4,1) both}
+#pov .pb{position:relative;width:100%;max-width:420px;background:#15171B;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;animation:ppop .35s .1s both}
+#pov .pb.first{animation:pfade .5s .8s both}
+#pov .pb:after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:#15171B;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+#pov .ptag{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#pov #tt{font-size:1.08rem;min-height:4.6em}
+#pov .row{max-width:420px;width:100%;margin-top:12px}
+#pov .row.first{animation:pfade .5s 1s both}
+@keyframes penter{0%{transform:translateX(120vw) rotate(18deg) scale(.7)}100%{transform:none}}
+@keyframes pinl{0%{transform:translateX(-45vw) rotate(-14deg)}100%{transform:none}}
+@keyframes pinr{0%{transform:translateX(45vw) rotate(14deg)}100%{transform:none}}
+@keyframes ppop{0%{opacity:0;transform:scale(.92) translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+.lid{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:blink 5s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+.oant{animation:opulse 2s ease-in-out infinite}.oglow{animation:opulse 3s ease-in-out infinite}.oray{animation:opulse 3s ease-in-out infinite}
+@keyframes opulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ofloat{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-6px);opacity:1}}
+.card{background:linear-gradient(180deg,#17191E,#0F1013);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.55)}
+.hero{background:radial-gradient(120% 90% at 15% 0%,#2C313B 0,#1A1C21 55%,#0F1013 100%);border:1px solid #2F333B;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.6)}
+.hero .xp{text-shadow:0 0 22px rgba(195,202,214,.35)}
+.pbar i{background:linear-gradient(90deg,#1FB88A,#5CF0C0);box-shadow:0 0 12px rgba(45,212,160,.5)}
+.alt{background:linear-gradient(180deg,#F4F5F7,#C9CFD9);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.mission{border-color:#3A3F48}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#splash{position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:20;transition:opacity .5s,visibility 0s .5s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .nm{font-size:2.6rem;font-weight:800;color:#C3CAD6}#splash .tg{opacity:.75}
+#splash .lg svg{animation:pop .7s ease-out}
+@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--bg:#02030A;--card:#0B1020;--line:#1E2A55;--dark:#0D1431;--acc:#4F86FF;--onacc:#fff;--acc2:#A9C4FF;--muted:#8F9BBF;--cy:#59E0FF}
+html{background:#02030A}
+body{background:radial-gradient(70% 45% at 85% -8%,rgba(60,110,255,.30),transparent 70%),radial-gradient(60% 40% at -10% 35%,rgba(110,70,255,.18),transparent 70%),radial-gradient(50% 30% at 90% 85%,rgba(40,170,255,.12),transparent 70%),#02030A;background-attachment:fixed}
+h1{text-shadow:0 0 26px rgba(79,134,255,.45)}
+.card{background:linear-gradient(160deg,rgba(26,38,82,.55),rgba(7,10,26,.88));border:1px solid rgba(110,150,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero{background:radial-gradient(120% 100% at 12% 0%,#2A4BC8 0,#14205F 45%,#080C24 100%);border:1px solid rgba(120,160,255,.35);box-shadow:0 0 0 1px rgba(79,134,255,.15),0 16px 40px rgba(30,70,200,.35),inset 0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(89,224,255,.35),transparent 70%);pointer-events:none}
+.hero .xp{color:#fff;text-shadow:0 0 28px rgba(110,170,255,.8)}
+.hero .pbar{background:rgba(255,255,255,.18)}.hero .pbar i{background:linear-gradient(90deg,#59E0FF,#fff)}
+.hero .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18)}
+.week span{background:rgba(255,255,255,.14)}.week span.on{background:linear-gradient(180deg,#8FE9FF,#59B8FF);color:#06123A;box-shadow:0 0 14px rgba(89,224,255,.6)}
+.pbar{background:#141C3F}.pbar i{background:linear-gradient(90deg,#2F6BFF,#59E0FF);box-shadow:0 0 12px rgba(79,134,255,.7)}
+.ring{background:conic-gradient(#59E0FF calc(var(--p)*1%),#18224A 0);filter:drop-shadow(0 0 8px rgba(89,224,255,.45))}.ring span{background:#080C20}
+.av{background:linear-gradient(145deg,#7FA8FF,#2F55E8);color:#fff;box-shadow:0 0 22px rgba(79,134,255,.55)}
+.lv{background:rgba(79,134,255,.16);color:#BFD3FF;border:1px solid rgba(120,160,255,.35)}
+.alt{background:linear-gradient(180deg,#6FA0FF,#3B66F4);color:#fff;border-bottom-color:#1D3CB0;box-shadow:0 8px 22px rgba(60,100,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.ghost{background:rgba(20,30,70,.55);border:2px solid rgba(110,150,255,.3);border-bottom-width:4px;color:#E5ECFF}
+input,select{background:rgba(3,5,16,.85);border:2px solid #1E2A55}
+input:focus,select:focus{border-color:#4F86FF;box-shadow:0 0 0 3px rgba(79,134,255,.25);outline:0}
+.mission{border:1px solid rgba(120,160,255,.45);box-shadow:0 0 0 1px rgba(79,134,255,.15),0 0 34px rgba(60,110,255,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.lesson{background:linear-gradient(160deg,rgba(26,38,82,.55),rgba(7,10,26,.88));border:1px solid rgba(110,150,255,.2);border-bottom:4px solid rgba(60,90,200,.45);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.lesson:active{box-shadow:0 0 22px rgba(79,134,255,.35)}
+.st.go{background:linear-gradient(180deg,#6FA0FF,#3B66F4);color:#fff}
+.badge{background:linear-gradient(160deg,rgba(26,38,82,.5),rgba(7,10,26,.85));border-color:rgba(110,150,255,.22)}
+.badge:not(.off){box-shadow:0 0 18px rgba(79,134,255,.18)}
+.msg.a{background:linear-gradient(160deg,rgba(26,38,82,.6),rgba(7,10,26,.9));border:1px solid rgba(110,150,255,.2)}
+.msg.u{background:linear-gradient(180deg,#6FA0FF,#3B66F4);color:#fff;box-shadow:0 6px 18px rgba(60,100,255,.35)}
+.opt{background:rgba(3,5,16,.8);border-color:#1E2A55}
+.plan.best{border:2px solid #4F86FF;box-shadow:0 0 30px rgba(79,134,255,.3)}
+.up{border:1px solid rgba(139,124,255,.6);box-shadow:0 0 30px rgba(139,124,255,.2)}
+#tabs{background:rgba(6,9,24,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(110,150,255,.25);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+#tabs button[aria-current=true]{background:rgba(79,134,255,.2);color:#BFD3FF;box-shadow:inset 0 0 0 1px rgba(120,160,255,.35)}
+#tabs button[aria-current=true] svg{filter:drop-shadow(0 0 6px rgba(89,224,255,.9));stroke:#8FE9FF}
+#toast{background:#0D1431;color:#BFD3FF;border:1px solid rgba(120,160,255,.4);box-shadow:0 0 24px rgba(79,134,255,.4)}
+.dots i{background:#1E2A55}.dots i.on{background:#59E0FF;box-shadow:0 0 8px #59E0FF}
+.bubble{background:#080C20;border:1px solid rgba(120,160,255,.3)}.bubble:before{background:#080C20;border-color:rgba(120,160,255,.3)}
+#pov{background:radial-gradient(90% 60% at 50% 100%,rgba(40,80,220,.45),transparent 70%),linear-gradient(to top,rgba(2,3,10,.96) 0,rgba(2,3,10,.82) 55%,rgba(2,3,10,.35) 100%)}
+#pov .pb{background:linear-gradient(160deg,#121B45,#080C24);border:1px solid rgba(120,160,255,.4);box-shadow:0 0 34px rgba(60,110,255,.3)}
+#pov .pb:after{background:#0C1233;border-color:rgba(120,160,255,.4)}
+#pov .ptag{color:#59E0FF}
+#pov .pbig>div{filter:drop-shadow(0 0 22px rgba(79,134,255,.65))}
+.mpipo svg{filter:drop-shadow(0 0 12px rgba(79,134,255,.6))}
+#splash{background:radial-gradient(80% 60% at 50% 40%,#10226B 0,#050823 55%,#02030A 100%)}
+#splash .nm{color:#fff;text-shadow:0 0 30px rgba(89,150,255,.9);letter-spacing:.02em}
+#splash .lg svg{filter:drop-shadow(0 0 28px rgba(79,134,255,.8));animation:pop .7s ease-out,bob 2.6s 0.7s ease-in-out infinite}
+.hello{display:flex;justify-content:center;margin:-4px 0 6px;filter:drop-shadow(0 0 20px rgba(79,134,255,.6));animation:bob 2.8s ease-in-out infinite}
+.opx{animation:ofloat 3.2s ease-in-out infinite}.opx.o2{animation-delay:-1s}.opx.o3{animation-delay:-2s}
+.ahead,.awl,.awr,.abody{transform-box:view-box}
+.abody{transform-origin:60px 106px;animation:abreath 3.2s ease-in-out infinite}
+.ahead{transform-origin:60px 66px;animation:atilt 6s ease-in-out infinite}
+.awl{transform-origin:36px 78px;animation:aflap 4s ease-in-out infinite}
+.awr{transform-origin:80px 78px;animation:awave 5s ease-in-out infinite}
+.aeye{animation:alook 7s ease-in-out infinite}
+@keyframes abreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+@keyframes atilt{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg) translateY(-1px)}45%{transform:rotate(0)}70%{transform:rotate(5deg) translateY(-1px)}}
+@keyframes aflap{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(14deg)}76%{transform:rotate(-4deg)}84%{transform:rotate(12deg)}92%{transform:rotate(0)}}
+@keyframes awave{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(3deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(0)}}
+@keyframes alook{0%,15%,100%{transform:translate(0,0)}30%,45%{transform:translate(-2px,.5px)}60%,75%{transform:translate(2px,-.8px)}}
+@media (prefers-reduced-motion:reduce){.ahead,.awl,.awr,.abody,.aeye{animation:none}}
+.seg{display:flex;gap:6px;margin:6px 0 14px;padding:4px;border-radius:16px;background:rgba(14,20,50,.7);border:1px solid rgba(110,150,255,.2)}
+.seg button{flex:1;padding:9px 6px;font-size:.84rem;background:transparent;color:var(--muted);border:0;border-radius:12px}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#6FA0FF,#3B66F4);color:#fff;box-shadow:0 4px 14px rgba(60,100,255,.45)}
+.rk{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(110,150,255,.14)}.rk:first-child{border-top:0}
+.rk.me{background:linear-gradient(90deg,rgba(79,134,255,.2),transparent);margin:0 -14px;padding-left:14px;padding-right:14px;border-radius:12px}
+.rkp{width:30px;text-align:center;font-weight:800;color:var(--muted);font-size:1.05rem}
+.rav{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#7FA8FF,#2F55E8);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.rkn{flex:1;min-width:0}.rkn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn small{color:var(--muted)}
+.rkx{color:#BFD3FF;white-space:nowrap}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;margin:6px 0 12px;text-align:center}
+.pd{display:flex;flex-direction:column;align-items:center;gap:2px}.pd .rav{width:46px;height:46px;border-radius:16px}.pd small{color:var(--muted)}
+.pd b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pdm{font-size:1.7rem}
+.pdb{width:100%;margin-top:6px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(79,134,255,.55),rgba(79,134,255,.08));border:1px solid rgba(120,160,255,.35)}
+.p1 .pdb{height:84px}.p2 .pdb{height:58px}.p3 .pdb{height:40px}
+.pd.me .rav{box-shadow:0 0 0 2px #59E0FF,0 0 18px rgba(89,224,255,.7)}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+<div id="splash"><div class="lg"></div><div class="nm"></div><div class="tg">Aprenda dinheiro, negócios e IA</div></div>
+<main id="app"></main>
+<nav id="tabs" hidden>
+<button data-t="lobby"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Início</button>
+<button data-t="aulas"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Aulas</button>
+<button data-t="pratica"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Prática</button>
+<button data-t="ranking"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>Ranking</button>
+<button data-t="amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 5a3.5 3.5 0 010 6.5M18 14c2.5.7 3.5 3 3.5 6"/></svg>Amigos</button>
+<button data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Perfil</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const NAME="TekAi";
+const SB_URL="https://mvgqsrdwwivlnrprruxf.supabase.co",SB_KEY="sb_publishable_R0HggDLNBXmJFtSGxi5yuw_IufufXqV";
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1F2937"/><path d="M32 8C34 24 40 30 56 32C40 34 34 40 32 56C30 40 24 34 8 32C24 30 30 24 32 8Z" fill="#C3CAD6"/><circle cx="49" cy="15" r="3.2" fill="#12B886"/></svg>`;
+const PIPO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120" role="img" aria-label="Atlas, o mascote" style="overflow:visible"><defs>
+<linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF9FF"/><stop offset=".6" stop-color="#D6D7EE"/><stop offset="1" stop-color="#A9ACD3"/></linearGradient>
+<linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEEFFB"/><stop offset="1" stop-color="#B5B8DC"/></linearGradient>
+<radialGradient id="a3" cx=".4" cy=".6" r=".7"><stop offset="0" stop-color="#C4ECFF"/><stop offset=".5" stop-color="#5FA8FF"/><stop offset="1" stop-color="#2A52E0"/></radialGradient>
+<linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#E58A1B"/></linearGradient>
+<linearGradient id="a5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232B5E"/><stop offset="1" stop-color="#0A0E27"/></linearGradient>
+<radialGradient id="a6" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4D8DFF" stop-opacity=".85"/><stop offset="1" stop-color="#4D8DFF" stop-opacity="0"/></radialGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="60" cy="113" rx="50" ry="7" fill="url(#a6)" class="oglow"/>
+<ellipse cx="60" cy="113" rx="30" ry="3.2" fill="#000" opacity=".45"/>
+<g class="awl"><path d="M33 76 Q17 84 22 101 Q27 108 36 102 Q41 92 40 78Z" fill="url(#a2)"/><path d="M22 101 Q27 108 36 102 L31 97Z" fill="#363C63"/><path d="M26 88 Q28 97 32 101" stroke="#59B8FF" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#gl)"/>
+</g><g class="abody"><path d="M34 78 Q34 106 60 108 Q86 106 86 78 Q86 62 60 62 Q34 62 34 78Z" fill="url(#a1)"/>
+<path d="M47 76 Q47 98 60 99 Q73 98 73 76 Q73 68 60 68 Q47 68 47 76Z" fill="url(#a5)" stroke="#3A63E8" stroke-opacity=".6" stroke-width="1"/>
+<g filter="url(#gl)" fill="none" stroke="#59E0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M52 83 L60 79 L68 83 L60 87Z"/><path d="M55 85 V90 Q60 93 65 90 V85"/><path d="M68 83 V89"/></g>
+</g><ellipse cx="50" cy="109" rx="8" ry="3.6" fill="url(#a4)"/><ellipse cx="70" cy="109" rx="8" ry="3.6" fill="url(#a4)"/><path d="M45 109.5 V111.5 M50 110 V112 M55 109.5 V111.5 M65 109.5 V111.5 M70 110 V112 M75 109.5 V111.5" stroke="#B8650E" stroke-width="1" stroke-linecap="round"/>
+<g class="ahead"><path d="M28 34 L22 7 L47 21Z" fill="url(#a2)"/><path d="M92 34 L98 7 L73 21Z" fill="url(#a2)"/><path d="M25 14 L28 28 L40 22" stroke="#59B8FF" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#gl)"/><path d="M95 14 L92 28 L80 22" stroke="#59B8FF" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#gl)"/>
+<ellipse cx="60" cy="43" rx="35" ry="29" fill="url(#a1)"/>
+<rect x="21" y="36" width="8" height="16" rx="4" fill="#232B5E" stroke="#59B8FF" stroke-width="1.4" filter="url(#gl)"/><rect x="91" y="36" width="8" height="16" rx="4" fill="#232B5E" stroke="#59B8FF" stroke-width="1.4" filter="url(#gl)"/>
+<path d="M22 41 Q28 40 32 42 M98 41 Q92 40 88 42" stroke="#59B8FF" stroke-width="1.3" fill="none"/>
+<circle cx="45" cy="43" r="16" fill="#E9EBFB"/><circle cx="75" cy="43" r="16" fill="#E9EBFB"/>
+<g class="aeye"><circle cx="45" cy="43" r="12" fill="#060919"/><circle cx="43.5" cy="45" r="9.2" fill="url(#a3)"/><circle cx="46.5" cy="42" r="7" fill="#060919"/><circle cx="49" cy="38.5" r="2.7" fill="#fff"/><circle cx="42" cy="48" r="1.3" fill="#fff" opacity=".85"/></g>
+<g class="aeye"><circle cx="75" cy="43" r="12" fill="#060919"/><circle cx="73.5" cy="45" r="9.2" fill="url(#a3)"/><circle cx="76.5" cy="42" r="7" fill="#060919"/><circle cx="79" cy="38.5" r="2.7" fill="#fff"/><circle cx="72" cy="48" r="1.3" fill="#fff" opacity=".85"/></g>
+<ellipse cx="45" cy="43" rx="14" ry="14" fill="#E9EBFB" class="lid"/><ellipse cx="75" cy="43" rx="14" ry="14" fill="#E9EBFB" class="lid"/>
+<g filter="url(#gl)" fill="none" stroke="#66B8FF" stroke-width="2.4"><circle cx="45" cy="43" r="16"/><circle cx="75" cy="43" r="16"/><path d="M61 42 Q60 40 59 42" stroke-width="2"/><path d="M29 42 L24 41 M91 42 L96 41" stroke-width="1.6"/></g>
+<path d="M34 34 Q38 28 46 27" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M55 51 Q60 47.5 65 51 Q62.5 60 60 61 Q57.5 60 55 51Z" fill="url(#a4)"/><path d="M57 52.5 Q60 50.5 63 52.5" stroke="#FFE3A0" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"/>
+</g><g class="awr"><g transform="rotate(-10 96 80)"><rect x="84" y="66" width="24" height="30" rx="2.5" fill="url(#a5)" stroke="#3A63E8" stroke-width="1.2"/><path d="M84 66 L108 66 L110 62 L86 61Z" fill="#F4EAD3"/><path d="M84 66 L84 96" stroke="#3A63E8" stroke-width="1.6"/>
+<g filter="url(#gl)" fill="none" stroke="#59E0FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M91 78 L96 75.5 L101 78 L96 80.5Z"/><path d="M93 79.5 V83 Q96 85 99 83 V79.5"/></g></g>
+<path d="M80 78 Q88 82 92 88" stroke="url(#a2)" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="93" cy="90" rx="7" ry="6" fill="url(#a2)"/>
+</g><circle cx="14" cy="50" r="1.6" fill="#7FB4FF" class="opx"/><circle cx="106" cy="22" r="1.3" fill="#7FB4FF" class="opx o2"/><circle cx="112" cy="62" r="1.8" fill="#7FB4FF" class="opx o3"/><circle cx="8" cy="78" r="1.2" fill="#7FB4FF" class="opx o2"/>
+</svg>`;
+const PLANS={
+ gratis:{n:"Grátis",pr:"",min:10,q:"Aulas mais simples e resumidas"},
+ basica:{n:"Básica",pr:"29,90",min:25,q:"Aulas completas, com exemplos"},
+ experiente:{n:"Experiente",pr:"49,90",min:40,q:"Aulas com informações avançadas e dados reais"},
+ familia:{n:"Família",pr:"79,00",min:90,q:"Tudo liberado: a melhor aula possível"}
+};
+const QUAL={
+ gratis:["Qualidade do plano grátis: responda de forma bem curta e simples, em até 2 frases, sem aprofundar e sem desafios. Se o aluno quiser mais detalhes, diga que o aprofundamento está nos planos pagos.","quick"],
+ basica:["Responda de forma clara e completa, em até 4 frases, com um exemplo prático.","default"],
+ experiente:["Aprofunde: em até 6 frases, traga informações precisas, números e exemplos reais e conecte com decisões práticas.","default"],
+ familia:["Dê a melhor aula possível: em até 8 frases, com explicação profunda, exemplos reais, analogias, um mini plano de estudo e desafios progressivos, adaptando-se ao aluno.","complex"]
+};
+const plan=()=>PLANS[S.plano]||PLANS.gratis;
+const LIM=()=>plan().min*60;
+const fmt=m=>m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min";
+const CAT=[["💵 Dinheiro","Entenda e controle o seu dinheiro"],["🚀 Negócios","Aprenda a criar, vender e crescer"],["🧠 IA e mente","Ferramentas e hábitos para evoluir"]];
+const L=[
+{e:"💰",t:"Finanças pessoais",p:"Bia",c:0,d:"Organize o que entra e o que sai",b:["Como separar o dinheiro assim que ele entra","A regra 50/30/20 na prática","Como criar o hábito de guardar"],x:"Separe o dinheiro assim que ele entra. Uma ideia popular é 50% para necessidades, 30% para desejos e 20% para guardar. Quem guarda primeiro e gasta depois constrói patrimônio.",q:"Quando você deve separar a parte que vai guardar?",o:["Só no fim do mês, se sobrar","Assim que o dinheiro entra","Nunca, guardar é inútil"],a:1},
+{e:"📈",t:"Economia básica",p:"Lucas",c:0,d:"Inflação, juros e como o mundo se move",b:["O que é inflação e por que seu dinheiro perde valor","Como funcionam os juros","Oferta e demanda no dia a dia"],x:"Inflação é o aumento geral dos preços: com o tempo, a mesma nota compra menos coisas. Entender juros e inflação é o começo de qualquer decisão financeira.",q:"O que a inflação faz com o seu dinheiro parado?",o:["Aumenta o poder de compra","Reduz o poder de compra","Não muda nada"],a:1},
+{e:"🌱",t:"Investimentos para iniciantes",p:"Caio",c:0,d:"Faça o dinheiro trabalhar por você",b:["Reserva de emergência: o primeiro passo","Renda fixa x renda variável","Como fugir de promessas de ganho fácil"],x:"Comece pela reserva de emergência em algo seguro e líquido, depois estude renda fixa e fundos. Nunca invista o que você não pode ficar sem, e desconfie de ganho garantido e rápido.",q:"Qual é o primeiro passo antes de investir em algo arriscado?",o:["Montar uma reserva de emergência","Pedir empréstimo","Seguir uma dica de rede social"],a:0},
+{e:"🤖",t:"Como usar IA no dia a dia",p:"Chimpanzé",c:2,d:"Estude e trabalhe melhor com IA",b:["Como pedir direito: contexto e objetivo","Usar IA para estudar, resumir e criar","Como conferir se a resposta está certa"],x:"IA é ótima para estudar, resumir, escrever e organizar ideias. Seja específico, dê contexto e sempre confira as respostas, porque a IA pode errar com muita confiança.",q:"O que fazer com a resposta de uma IA?",o:["Copiar sem ler","Conferir e usar seu julgamento","Ignorar sempre"],a:1},
+{e:"🏢",t:"Business: como um negócio funciona",p:"Valdecir",c:1,d:"Receita, custo e lucro sem mistério",b:["Receita, custo e lucro","Como um negócio resolve um problema","Por que lucro importa no longo prazo"],x:"Todo negócio resolve um problema de alguém e cobra por isso. Receita é o que entra, custo é o que sai, e lucro é a diferença.",q:"Como se calcula o lucro?",o:["Receita menos custos","Receita mais custos","Só o que sobra na conta"],a:0},
+{e:"🚀",t:"Como começar uma startup",p:"Nina",c:1,d:"Da ideia ao primeiro cliente",b:["Como achar um problema real","O que é um MVP","Testar antes de gastar"],x:"Ache um problema real, converse com quem o tem e crie a versão mais simples da solução (o MVP). Teste, ouça e melhore antes de gastar dinheiro em algo grande.",q:"O que é um MVP?",o:["A versão mais simples para testar a ideia","O produto final perfeito","Um tipo de investimento"],a:0},
+{e:"🤝",t:"Vendas e negociação",p:"Tiago",c:1,d:"Venda ajudando, negocie com respeito",b:["Escutar antes de oferecer","Como lidar com objeções","Fechar um acordo bom para os dois"],x:"Vender é ajudar alguém a resolver um problema. Escute primeiro, entenda a necessidade e só então apresente a solução. Na negociação, busque um acordo bom para os dois lados.",q:"O que fazer primeiro numa venda?",o:["Falar o preço","Escutar a necessidade do cliente","Insistir até ele comprar"],a:1},
+{e:"📣",t:"Marketing e marca pessoal",p:"Dani",c:1,d:"Faça as pessoas certas conhecerem você",b:["O que é marca pessoal","Consistência vence viralizar","Como contar sua história"],x:"Marketing é fazer as pessoas certas conhecerem e confiarem no que você faz. Sua marca pessoal é a sua reputação. Consistência vale mais que viralizar uma vez.",q:"O que mais constrói uma marca pessoal?",o:["Consistência ao longo do tempo","Um post viral isolado","Copiar outras pessoas"],a:0},
+{e:"💻",t:"Empreendedorismo digital",p:"Rafa",c:1,d:"Comece na internet com pouco dinheiro",b:["Freelancing e venda de serviços","Produtos digitais e conteúdo","Como escolher um público"],x:"Na internet dá para começar com pouco: freelancing, venda de serviços, conteúdo ou produtos digitais. Escolha uma habilidade, ofereça valor a um público específico e cresça aos poucos.",q:"Qual costuma ser um bom começo com pouco dinheiro?",o:["Vender um serviço usando uma habilidade sua","Comprar estoque enorme","Pegar um empréstimo grande"],a:0},
+{e:"🧠",t:"Mentalidade e hábitos",p:"Marina",c:2,d:"Pequenos hábitos, grandes resultados",b:["Como criar um hábito que dura","Começar pequeno todos os dias","Como lidar com os erros"],x:"Resultados vêm de hábitos pequenos repetidos todo dia. Comece com algo tão fácil que seja impossível falhar, como 10 minutos de estudo, e aumente aos poucos.",q:"Qual é a melhor forma de criar um hábito?",o:["Começar pequeno e repetir todo dia","Fazer muito de uma vez e parar","Esperar ter motivação"],a:0}
+];
+const DICAS=["Pague-se primeiro: separe o que vai guardar assim que o dinheiro entrar.","Juros compostos funcionam a seu favor quando você investe e contra você quando deve.","Antes de pedir algo à IA, diga o contexto e o resultado que você quer.","Todo negócio começa resolvendo um problema pequeno de uma pessoa real.","Gastar menos do que ganha é o que faz o dinheiro sobrar.","Estudar 10 minutos por dia vence estudar 3 horas uma vez por mês."];
+const $=s=>document.querySelector(s),app=$("#app"),tabs=$("#tabs");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S=null,UID=null,CUR=null,syncT=null,recovery=/type=recovery/.test(location.hash);
+const PK=["done","friends","m","q","dl","tour","voz","last","ud","us","mt","pr1","pr2"];
+const LK=()=>"tekai_"+UID;
+const normS=()=>{S.m=S.m||{};S.chats=S.chats||{};S.q=S.q||{};S.dl=S.dl||[];S.done=S.done||[];S.friends=S.friends||[]};
+const wl=d=>{try{localStorage.setItem(LK(),JSON.stringify({S,dirty:d}))}catch(e){}};
+const save=()=>{if(!S||!UID)return;wl(true);clearTimeout(syncT);syncT=setTimeout(sync,8000)};
+async function sync(){
+  if(!S||!UID||!sb)return false;clearTimeout(syncT);
+  const prog={};PK.forEach(k=>{if(S[k]!==undefined)prog[k]=S[k]});
+  try{
+    const r=await sb.from("profiles").update({xp:S.xp,streak:S.streak||0,nome:S.u.nome,nick:S.u.nick,tel:S.u.tel,pais:S.u.pais,estado:S.u.estado,cidade:S.u.cidade,progress:prog}).eq("id",UID);
+    if(!r.error){wl(false);return true}
+  }catch(e){}
+  return false;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)sync()});
+const lvl=()=>Math.floor(S.xp/100)+1;
+const age=d=>{const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
+const day=()=>new Date().toISOString().slice(0,10);
+const left=()=>{if(S.ud!==day()){S.ud=day();S.us=0;S.mt=0;save()}return Math.max(0,LIM()-(S.us||0))};
+const mmss=r=>Math.floor(r/60)+":"+String(r%60).padStart(2,"0");
+const mi=i=>Math.min(10,Math.floor((S.m[i]||0)/60));
+const stop=()=>{clearInterval(tmr);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+const PROMPT=l=>"Você é "+l.p+", professor(a) de "+l.t+" em um app de aprendizado para jovens brasileiros. Responda em português do Brasil, com linguagem simples e tom animado. Faça só uma pergunta por vez. Ensine com exemplos práticos do dia a dia, adapte-se ao nível do aluno e, de vez em quando, proponha um mini desafio. Não dê recomendações personalizadas de investimento nem peça dados pessoais. Ideia central da aula: "+l.x+" "+QUAL[S.plano||"gratis"][0];
+let tab="lobby",open=null,tmr;
+
+const CT=[["Afeganistão", "Afghanistan"], ["África do Sul", "South Africa"], ["Albânia", "Albania"], ["Alemanha", "Germany"], ["Andorra", "Andorra"], ["Angola", "Angola"], ["Anguila", "Anguilla"], ["Antártida", "Antarctica"], ["Antígua e Barbuda", "Antigua & Barbuda"], ["Arábia Saudita", "Saudi Arabia"], ["Argélia", "Algeria"], ["Argentina", "Argentina"], ["Armênia", "Armenia"], ["Aruba", "Aruba"], ["Austrália", "Australia"], ["Áustria", "Austria"], ["Azerbaijão", "Azerbaijan"], ["Bahamas", "Bahamas"], ["Bangladesh", "Bangladesh"], ["Barbados", "Barbados"], ["Barein", "Bahrain"], ["Bélgica", "Belgium"], ["Belize", "Belize"], ["Benin", "Benin"], ["Bermudas", "Bermuda"], ["Bielorrússia", "Belarus"], ["Bolívia", "Bolivia"], ["Bósnia e Herzegovina", "Bosnia & Herzegovina"], ["Botsuana", "Botswana"], ["Brasil", "Brazil"], ["Brunei", "Brunei"], ["Bulgária", "Bulgaria"], ["Burquina Faso", "Burkina Faso"], ["Burundi", "Burundi"], ["Butão", "Bhutan"], ["Cabo Verde", "Cape Verde"], ["Camarões", "Cameroon"], ["Camboja", "Cambodia"], ["Canadá", "Canada"], ["Catar", "Qatar"], ["Cazaquistão", "Kazakhstan"], ["Chade", "Chad"], ["Chile", "Chile"], ["China", "China"], ["Chipre", "Cyprus"], ["Cidade do Vaticano", "Vatican City"], ["Colômbia", "Colombia"], ["Comores", "Comoros"], ["Congo - Kinshasa", "Congo - Kinshasa"], ["Coreia do Norte", "North Korea"], ["Coreia do Sul", "South Korea"], ["Costa do Marfim", "Côte d’Ivoire"], ["Costa Rica", "Costa Rica"], ["Croácia", "Croatia"], ["Cuba", "Cuba"], ["Curaçao", "Curaçao"], ["Dinamarca", "Denmark"], ["Djibuti", "Djibouti"], ["Dominica", "Dominica"], ["Egito", "Egypt"], ["El Salvador", "El Salvador"], ["Emirados Árabes Unidos", "United Arab Emirates"], ["Equador", "Ecuador"], ["Eritreia", "Eritrea"], ["Eslováquia", "Slovakia"], ["Eslovênia", "Slovenia"], ["Espanha", "Spain"], ["Essuatíni", "Eswatini"], ["Estados Unidos", "United States"], ["Estônia", "Estonia"], ["Etiópia", "Ethiopia"], ["Fiji", "Fiji"], ["Filipinas", "Philippines"], ["Finlândia", "Finland"], ["França", "France"], ["Gabão", "Gabon"], ["Gâmbia", "Gambia"], ["Gana", "Ghana"], ["Geórgia", "Georgia"], ["Gibraltar", "Gibraltar"], ["Granada", "Grenada"], ["Grécia", "Greece"], ["Groenlândia", "Greenland"], ["Guadalupe", "Guadeloupe"], ["Guam", "Guam"], ["Guatemala", "Guatemala"], ["Guernsey", "Guernsey"], ["Guiana", "Guyana"], ["Guiana Francesa", "French Guiana"], ["Guiné", "Guinea"], ["Guiné Equatorial", "Equatorial Guinea"], ["Guiné-Bissau", "Guinea-Bissau"], ["Haiti", "Haiti"], ["Honduras", "Honduras"], ["Hong Kong, RAE da China", "Hong Kong SAR China"], ["Hungria", "Hungary"], ["Iêmen", "Yemen"], ["Ilha Bouvet", "Bouvet Island"], ["Ilha Christmas", "Christmas Island"], ["Ilha de Man", "Isle of Man"], ["Ilha Norfolk", "Norfolk Island"], ["Ilhas Aland", "Åland Islands"], ["Ilhas Cayman", "Cayman Islands"], ["Ilhas Cocos (Keeling)", "Cocos (Keeling) Islands"], ["Ilhas Cook", "Cook Islands"], ["Ilhas Faroé", "Faroe Islands"], ["Ilhas Geórgia do Sul e Sandwich do Sul", "South Georgia & South Sandwich Islands"], ["Ilhas Heard e McDonald", "Heard & McDonald Islands"], ["Ilhas Malvinas", "Falkland Islands"], ["Ilhas Marianas do Norte", "Northern Mariana Islands"], ["Ilhas Marshall", "Marshall Islands"], ["Ilhas Menores Distantes dos EUA", "U.S. Outlying Islands"], ["Ilhas Pitcairn", "Pitcairn Islands"], ["Ilhas Salomão", "Solomon Islands"], ["Ilhas Turcas e Caicos", "Turks & Caicos Islands"], ["Ilhas Virgens Americanas", "U.S. Virgin Islands"], ["Ilhas Virgens Britânicas", "British Virgin Islands"], ["Índia", "India"], ["Indonésia", "Indonesia"], ["Irã", "Iran"], ["Iraque", "Iraq"], ["Irlanda", "Ireland"], ["Islândia", "Iceland"], ["Israel", "Israel"], ["Itália", "Italy"], ["Jamaica", "Jamaica"], ["Japão", "Japan"], ["Jersey", "Jersey"], ["Jordânia", "Jordan"], ["Kosovo", "Kosovo"], ["Kuwait", "Kuwait"], ["Laos", "Laos"], ["Lesoto", "Lesotho"], ["Letônia", "Latvia"], ["Líbano", "Lebanon"], ["Libéria", "Liberia"], ["Líbia", "Libya"], ["Liechtenstein", "Liechtenstein"], ["Lituânia", "Lithuania"], ["Luxemburgo", "Luxembourg"], ["Macau, RAE da China", "Macao SAR China"], ["Macedônia do Norte", "North Macedonia"], ["Madagascar", "Madagascar"], ["Malásia", "Malaysia"], ["Malaui", "Malawi"], ["Maldivas", "Maldives"], ["Mali", "Mali"], ["Malta", "Malta"], ["Marrocos", "Morocco"], ["Martinica", "Martinique"], ["Maurício", "Mauritius"], ["Mauritânia", "Mauritania"], ["Mayotte", "Mayotte"], ["México", "Mexico"], ["Mianmar (Birmânia)", "Myanmar (Burma)"], ["Micronésia", "Micronesia"], ["Moçambique", "Mozambique"], ["Moldávia", "Moldova"], ["Mônaco", "Monaco"], ["Mongólia", "Mongolia"], ["Montenegro", "Montenegro"], ["Montserrat", "Montserrat"], ["Namíbia", "Namibia"], ["Nauru", "Nauru"], ["Nepal", "Nepal"], ["Nicarágua", "Nicaragua"], ["Níger", "Niger"], ["Nigéria", "Nigeria"], ["Niue", "Niue"], ["Noruega", "Norway"], ["Nova Caledônia", "New Caledonia"], ["Nova Zelândia", "New Zealand"], ["Omã", "Oman"], ["Países Baixos", "Netherlands"], ["Países Baixos Caribenhos", "Caribbean Netherlands"], ["Palau", "Palau"], ["Panamá", "Panama"], ["Papua-Nova Guiné", "Papua New Guinea"], ["Paquistão", "Pakistan"], ["Paraguai", "Paraguay"], ["Peru", "Peru"], ["Polinésia Francesa", "French Polynesia"], ["Polônia", "Poland"], ["Porto Rico", "Puerto Rico"], ["Portugal", "Portugal"], ["Quênia", "Kenya"], ["Quirguistão", "Kyrgyzstan"], ["Quiribati", "Kiribati"], ["Reino Unido", "United Kingdom"], ["República Centro-Africana", "Central African Republic"], ["República do Congo", "Congo - Brazzaville"], ["República Dominicana", "Dominican Republic"], ["Reunião", "Réunion"], ["Romênia", "Romania"], ["Ruanda", "Rwanda"], ["Rússia", "Russia"], ["Saara Ocidental", "Western Sahara"], ["Samoa", "Samoa"], ["Samoa Americana", "American Samoa"], ["San Marino", "San Marino"], ["Santa Helena", "St. Helena"], ["Santa Lúcia", "St. Lucia"], ["São Bartolomeu", "St. Barthélemy"], ["São Cristóvão e Névis", "St. Kitts & Nevis"], ["São Martinho", "St. Martin"], ["São Pedro e Miquelão", "St. Pierre & Miquelon"], ["São Tomé e Príncipe", "São Tomé & Príncipe"], ["São Vicente e Granadinas", "St. Vincent & Grenadines"], ["Seicheles", "Seychelles"], ["Senegal", "Senegal"], ["Serra Leoa", "Sierra Leone"], ["Sérvia", "Serbia"], ["Singapura", "Singapore"], ["Sint Maarten", "Sint Maarten"], ["Síria", "Syria"], ["Somália", "Somalia"], ["Sri Lanka", "Sri Lanka"], ["Sudão", "Sudan"], ["Sudão do Sul", "South Sudan"], ["Suécia", "Sweden"], ["Suíça", "Switzerland"], ["Suriname", "Suriname"], ["Svalbard e Jan Mayen", "Svalbard & Jan Mayen"], ["Tadjiquistão", "Tajikistan"], ["Tailândia", "Thailand"], ["Taiwan", "Taiwan"], ["Tanzânia", "Tanzania"], ["Tchéquia", "Czechia"], ["Território Britânico do Oceano Índico", "British Indian Ocean Territory"], ["Territórios Franceses do Sul", "French Southern Territories"], ["Territórios palestinos", "Palestinian Territories"], ["Timor-Leste", "Timor-Leste"], ["Togo", "Togo"], ["Tokelau", "Tokelau"], ["Tonga", "Tonga"], ["Trinidad e Tobago", "Trinidad & Tobago"], ["Tunísia", "Tunisia"], ["Turcomenistão", "Turkmenistan"], ["Turquia", "Türkiye"], ["Tuvalu", "Tuvalu"], ["Ucrânia", "Ukraine"], ["Uganda", "Uganda"], ["Uruguai", "Uruguay"], ["Uzbequistão", "Uzbekistan"], ["Vanuatu", "Vanuatu"], ["Venezuela", "Venezuela"], ["Vietnã", "Vietnam"], ["Wallis e Futuna", "Wallis & Futuna"], ["Zâmbia", "Zambia"], ["Zimbábue", "Zimbabwe"]];
+const BR={"AC": ["Acre", ["Brasiléia", "Cruzeiro do Sul", "Feijó", "Plácido de Castro", "Rio Branco", "Sena Madureira", "Senador Guiomard", "Tarauacá"]], "AL": ["Alagoas", ["Arapiraca", "Delmiro Gouveia", "Maceió", "Marechal Deodoro", "Palmeira dos Índios", "Penedo", "Rio Largo", "São Miguel dos Campos", "União dos Palmares"]], "AP": ["Amapá", ["Laranjal do Jari", "Macapá", "Mazagão", "Oiapoque", "Porto Grande", "Santana"]], "AM": ["Amazonas", ["Coari", "Itacoatiara", "Manacapuru", "Manaus", "Maués", "Parintins", "Tabatinga", "Tefé"]], "BA": ["Bahia", ["Alagoinhas", "Barreiras", "Camaçari", "Feira de Santana", "Ilhéus", "Itabuna", "Jequié", "Juazeiro", "Lauro de Freitas", "Paulo Afonso", "Porto Seguro", "Salvador", "Simões Filho", "Teixeira de Freitas", "Vitória da Conquista"]], "CE": ["Ceará", ["Caucaia", "Crato", "Fortaleza", "Iguatu", "Itapipoca", "Juazeiro do Norte", "Maracanaú", "Maranguape", "Quixadá", "Sobral"]], "DF": ["Distrito Federal", ["Brasília"]], "ES": ["Espírito Santo", ["Aracruz", "Cachoeiro de Itapemirim", "Cariacica", "Colatina", "Guarapari", "Linhares", "São Mateus", "Serra", "Vila Velha", "Vitória"]], "GO": ["Goiás", ["Águas Lindas de Goiás", "Anápolis", "Aparecida de Goiânia", "Catalão", "Formosa", "Goiânia", "Itumbiara", "Jataí", "Luziânia", "Novo Gama", "Rio Verde", "Senador Canedo", "Trindade", "Valparaíso de Goiás"]], "MA": ["Maranhão", ["Açailândia", "Bacabal", "Balsas", "Caxias", "Codó", "Imperatriz", "Paço do Lumiar", "São José de Ribamar", "São Luís", "Timon"]], "MT": ["Mato Grosso", ["Barra do Garças", "Cáceres", "Cuiabá", "Lucas do Rio Verde", "Primavera do Leste", "Rondonópolis", "Sinop", "Sorriso", "Tangará da Serra", "Várzea Grande"]], "MS": ["Mato Grosso do Sul", ["Aquidauana", "Campo Grande", "Corumbá", "Dourados", "Maracaju", "Naviraí", "Nova Andradina", "Ponta Porã", "Sidrolândia", "Três Lagoas"]], "MG": ["Minas Gerais", ["Araguari", "Barbacena", "Belo Horizonte", "Betim", "Conselheiro Lafaiete", "Contagem", "Divinópolis", "Governador Valadares", "Ibirité", "Ipatinga", "Itabira", "Juiz de Fora", "Montes Claros", "Ouro Preto", "Passos", "Patos de Minas", "Poços de Caldas", "Pouso Alegre", "Ribeirão das Neves", "Sabará", "Santa Luzia", "Sete Lagoas", "Teófilo Otoni", "Uberaba", "Uberlândia", "Varginha", "Vespasiano"]], "PA": ["Pará", ["Abaetetuba", "Altamira", "Ananindeua", "Belém", "Bragança", "Cametá", "Castanhal", "Marabá", "Marituba", "Parauapebas", "Santarém"]], "PB": ["Paraíba", ["Bayeux", "Cabedelo", "Cajazeiras", "Campina Grande", "Guarabira", "João Pessoa", "Patos", "Santa Rita", "Sousa"]], "PR": ["Paraná", ["Almirante Tamandaré", "Apucarana", "Araucária", "Campo Largo", "Cascavel", "Colombo", "Curitiba", "Foz do Iguaçu", "Guarapuava", "Londrina", "Maringá", "Paranaguá", "Pinhais", "Ponta Grossa", "São José dos Pinhais", "Toledo", "Umuarama"]], "PE": ["Pernambuco", ["Abreu e Lima", "Cabo de Santo Agostinho", "Camaragibe", "Caruaru", "Garanhuns", "Igarassu", "Ipojuca", "Jaboatão dos Guararapes", "Olinda", "Paulista", "Petrolina", "Recife", "Santa Cruz do Capibaribe", "Vitória de Santo Antão"]], "PI": ["Piauí", ["Barras", "Campo Maior", "Floriano", "Parnaíba", "Picos", "Piripiri", "Teresina", "União"]], "RJ": ["Rio de Janeiro", ["Angra dos Reis", "Barra Mansa", "Belford Roxo", "Cabo Frio", "Campos dos Goytacazes", "Duque de Caxias", "Itaboraí", "Macaé", "Magé", "Mesquita", "Niterói", "Nova Friburgo", "Nova Iguaçu", "Petrópolis", "Resende", "Rio de Janeiro", "São Gonçalo", "São João de Meriti", "Teresópolis", "Volta Redonda"]], "RN": ["Rio Grande do Norte", ["Assú", "Caicó", "Ceará-Mirim", "Currais Novos", "Macaíba", "Mossoró", "Natal", "Parnamirim", "São Gonçalo do Amarante"]], "RS": ["Rio Grande do Sul", ["Alvorada", "Bagé", "Bento Gonçalves", "Cachoeirinha", "Canoas", "Caxias do Sul", "Erechim", "Gramado", "Gravataí", "Guaíba", "Novo Hamburgo", "Passo Fundo", "Pelotas", "Porto Alegre", "Rio Grande", "Santa Cruz do Sul", "Santa Maria", "São Leopoldo", "Sapucaia do Sul", "Uruguaiana", "Viamão"]], "RO": ["Rondônia", ["Ariquemes", "Cacoal", "Jaru", "Ji-Paraná", "Porto Velho", "Rolim de Moura", "Vilhena"]], "RR": ["Roraima", ["Alto Alegre", "Boa Vista", "Caracaraí", "Mucajaí", "Pacaraima", "Rorainópolis"]], "SC": ["Santa Catarina", ["Balneário Camboriú", "Blumenau", "Brusque", "Camboriú", "Chapecó", "Concórdia", "Criciúma", "Florianópolis", "Itajaí", "Jaraguá do Sul", "Joinville", "Lages", "Navegantes", "Palhoça", "Rio do Sul", "São Bento do Sul", "São José", "Tubarão"]], "SP": ["São Paulo", ["Americana", "Araçatuba", "Araraquara", "Barueri", "Bauru", "Bragança Paulista", "Campinas", "Carapicuíba", "Cotia", "Diadema", "Embu das Artes", "Ferraz de Vasconcelos", "Franca", "Francisco Morato", "Guarujá", "Guarulhos", "Hortolândia", "Indaiatuba", "Itapevi", "Itaquaquecetuba", "Itu", "Jacareí", "Jundiaí", "Limeira", "Marília", "Mauá", "Mogi das Cruzes", "Osasco", "Pindamonhangaba", "Piracicaba", "Praia Grande", "Presidente Prudente", "Ribeirão Preto", "Rio Claro", "Santo André", "Santos", "São Bernardo do Campo", "São Caetano do Sul", "São Carlos", "São José do Rio Preto", "São José dos Campos", "São Paulo", "São Vicente", "Sorocaba", "Sumaré", "Suzano", "Taboão da Serra", "Taubaté", "Valinhos"]], "SE": ["Sergipe", ["Aracaju", "Estância", "Itabaiana", "Lagarto", "Nossa Senhora do Socorro", "São Cristóvão", "Tobias Barreto"]], "TO": ["Tocantins", ["Araguaína", "Colinas do Tocantins", "Guaraí", "Gurupi", "Palmas", "Paraíso do Tocantins", "Porto Nacional", "Tocantinópolis"]]};
+const UF=Object.entries(BR).map(([k,v])=>[k,v[0]]);
+const parseD=s=>{const o={};s.trim().split("\n").forEach(l=>{const [k,v]=l.split("|");o[k]=v.split(";")});return o};
+const EMB2={"Portugal":parseD(`Aveiro|Aveiro;Águeda;Ílhavo;Ovar;Santa Maria da Feira;Espinho;Oliveira de Azeméis;São João da Madeira
+Beja|Beja;Moura;Serpa;Odemira
+Braga|Braga;Guimarães;Barcelos;Vila Nova de Famalicão;Esposende;Fafe;Vizela
+Bragança|Bragança;Mirandela;Macedo de Cavaleiros;Miranda do Douro
+Castelo Branco|Castelo Branco;Covilhã;Fundão;Idanha-a-Nova
+Coimbra|Coimbra;Figueira da Foz;Cantanhede;Lousã;Montemor-o-Velho
+Évora|Évora;Estremoz;Montemor-o-Novo;Reguengos de Monsaraz
+Faro|Faro;Albufeira;Portimão;Lagos;Loulé;Tavira;Olhão;Silves;Vila Real de Santo António
+Guarda|Guarda;Seia;Gouveia;Pinhel
+Leiria|Leiria;Caldas da Rainha;Marinha Grande;Peniche;Pombal;Nazaré;Alcobaça
+Lisboa|Lisboa;Sintra;Cascais;Amadora;Oeiras;Loures;Odivelas;Mafra;Vila Franca de Xira;Torres Vedras
+Portalegre|Portalegre;Elvas;Ponte de Sor;Campo Maior
+Porto|Porto;Vila Nova de Gaia;Matosinhos;Gondomar;Maia;Valongo;Póvoa de Varzim;Vila do Conde;Paredes;Penafiel;Santo Tirso
+Santarém|Santarém;Tomar;Torres Novas;Abrantes;Entroncamento;Rio Maior
+Setúbal|Setúbal;Almada;Seixal;Barreiro;Palmela;Sesimbra;Moita;Montijo;Alcochete
+Viana do Castelo|Viana do Castelo;Ponte de Lima;Valença;Caminha;Monção
+Vila Real|Vila Real;Chaves;Peso da Régua;Valpaços
+Viseu|Viseu;Lamego;Tondela;Mangualde;São Pedro do Sul
+Açores|Ponta Delgada;Angra do Heroísmo;Horta;Ribeira Grande;Praia da Vitória;Lagoa
+Madeira|Funchal;Câmara de Lobos;Machico;Santa Cruz;Ribeira Brava;Porto Moniz`),"Estados Unidos":parseD(`Alabama|Birmingham;Montgomery;Mobile;Huntsville
+Alasca|Anchorage;Fairbanks;Juneau
+Arizona|Phoenix;Tucson;Mesa;Scottsdale
+Arkansas|Little Rock;Fayetteville;Fort Smith
+Califórnia|Los Angeles;San Francisco;San Diego;San José;Sacramento;Oakland;Fresno
+Carolina do Norte|Charlotte;Raleigh;Greensboro;Durham
+Carolina do Sul|Charleston;Columbia;Greenville
+Colorado|Denver;Colorado Springs;Boulder;Aurora
+Connecticut|Hartford;New Haven;Stamford;Bridgeport
+Dakota do Norte|Fargo;Bismarck
+Dakota do Sul|Sioux Falls;Rapid City;Pierre
+Delaware|Wilmington;Dover
+Distrito de Colúmbia|Washington
+Flórida|Miami;Orlando;Tampa;Jacksonville;Fort Lauderdale;Boca Raton;Tallahassee;Kissimmee
+Geórgia|Atlanta;Savannah;Augusta;Columbus
+Havaí|Honolulu;Hilo
+Idaho|Boise;Idaho Falls
+Illinois|Chicago;Springfield;Naperville
+Indiana|Indianápolis;Fort Wayne;Bloomington
+Iowa|Des Moines;Cedar Rapids;Davenport
+Kansas|Wichita;Topeka;Kansas City
+Kentucky|Louisville;Lexington
+Luisiana|Nova Orleans;Baton Rouge
+Maine|Portland;Augusta;Bangor
+Maryland|Baltimore;Annapolis;Bethesda
+Massachusetts|Boston;Cambridge;Worcester;Springfield
+Michigan|Detroit;Grand Rapids;Ann Arbor
+Minnesota|Minneapolis;Saint Paul
+Mississippi|Jackson;Biloxi
+Missouri|Kansas City;Saint Louis
+Montana|Billings;Missoula
+Nebraska|Omaha;Lincoln
+Nevada|Las Vegas;Reno
+Nova Hampshire|Manchester;Concord
+Nova Jersey|Newark;Jersey City;Atlantic City;Elizabeth
+Nova York|Nova York;Buffalo;Albany;Rochester
+Novo México|Albuquerque;Santa Fe
+Ohio|Columbus;Cleveland;Cincinnati
+Oklahoma|Oklahoma City;Tulsa
+Oregon|Portland;Eugene;Salem
+Pensilvânia|Filadélfia;Pittsburgh;Harrisburg
+Rhode Island|Providence
+Tennessee|Nashville;Memphis;Knoxville
+Texas|Houston;Dallas;Austin;San Antonio
+Utah|Salt Lake City;Provo
+Vermont|Burlington;Montpelier
+Virgínia|Richmond;Virginia Beach;Norfolk
+Virgínia Ocidental|Charleston;Morgantown
+Washington|Seattle;Spokane;Tacoma
+Wisconsin|Milwaukee;Madison
+Wyoming|Cheyenne;Jackson`)};
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const post=async(u,b)=>{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b),signal:ctl.signal});return r.json()};
+async function askList(q){
+  try{
+    const sm=window.claude&&await window.claude.use("sample");if(!sm)return null;
+    const r=await sm(q+" Responda somente com um array JSON de strings, sem nenhum texto antes ou depois.",{modelTier:"quick"});
+    const m=r.text.match(/\[[\s\S]*\]/);if(!m)return null;
+    const a=JSON.parse(m[0]).filter(x=>typeof x==="string"&&x.trim());
+    return a.length?a:null;
+  }catch(e){return null}
+}
+async function getStates(pt,en){
+  if(EMB2[pt])return Object.keys(EMB2[pt]);
+  try{const j=await post("https://countriesnow.space/api/v0.1/countries/states",{country:en});const a=j&&j.data&&j.data.states;if(a&&a.length)return a.map(s=>s.name)}catch(e){}
+  return askList("Liste todos os estados, províncias, regiões ou divisões administrativas de primeiro nível de "+pt+", em português (ou no nome local quando não houver tradução), em ordem alfabética.");
+}
+async function getCities(pt,en,st){
+  if(pt==="Brasil"){
+    let l=null;
+    try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),4000);const r=await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados/"+st+"/municipios?orderBy=nome",{signal:ctl.signal});if(r.ok)l=(await r.json()).map(x=>x.nome)}catch(e){}
+    return l||BR[st][1];
+  }
+  if(EMB2[pt]&&EMB2[pt][st])return EMB2[pt][st];
+  try{const j=await post("https://countriesnow.space/api/v0.1/countries/state/cities",{country:en,state:st});if(j&&Array.isArray(j.data)&&j.data.length)return j.data}catch(e){}
+  return askList("Liste as 80 cidades mais conhecidas e populosas de "+st+", "+pt+", em ordem alfabética.");
+}
+async function fillCity(pt,en,st){
+  const C=$("#cidw");$("#outw").hidden=true;
+  C.innerHTML='<label for="cidade">Cidade</label><select id="cidade" disabled><option>Carregando…</option></select>';
+  const l=await getCities(pt,en,st);if(!$("#cidade")||$("#pais").value!==pt)return;
+  if(!l){C.innerHTML='<label for="cidade">Cidade</label><input id="cidade">';return}
+  const sel=$("#cidade");
+  sel.innerHTML='<option value="">Selecione a cidade</option>'+l.slice().sort((a,b)=>a.localeCompare(b,"pt")).map(c=>`<option>${esc(c)}</option>`).join("")+'<option value="__o">Minha cidade não está na lista</option>';
+  sel.disabled=false;sel.onchange=()=>{$("#outw").hidden=sel.value!=="__o"};
+}
+async function buildLoc(){
+  const P=$("#pais"),E=$("#estw"),C=$("#cidw"),pt=P.value,en=(CT.find(c=>c[0]===pt)||[])[1];
+  $("#outw").hidden=true;
+  if(pt==="Brasil"){
+    E.innerHTML='<label for="estado">Estado</label><select id="estado"><option value="">Selecione o estado</option>'+UF.map(u=>`<option value="${u[0]}">${u[1]}</option>`).join("")+'</select>';
+    C.innerHTML='<label for="cidade">Cidade</label><select id="cidade" disabled><option value="">Escolha o estado primeiro</option></select>';
+    $("#estado").onchange=e=>{if(e.target.value)fillCity(pt,en,e.target.value)};return;
+  }
+  E.innerHTML='<label for="estado">Estado ou região</label><select id="estado" disabled><option>Carregando…</option></select>';C.innerHTML="";
+  const st=await getStates(pt,en);if(P.value!==pt)return;
+  if(!st){E.innerHTML='<label for="estado">Estado ou região</label><input id="estado">';C.innerHTML='<label for="cidade">Cidade</label><input id="cidade">';return}
+  const sel=$("#estado");
+  sel.innerHTML='<option value="">Selecione</option>'+st.slice().sort((a,b)=>a.localeCompare(b,"pt")).map(s=>`<option>${esc(s)}</option>`).join("");sel.disabled=false;
+  C.innerHTML='<label for="cidade">Cidade</label><select id="cidade" disabled><option value="">Escolha primeiro</option></select>';
+  sel.onchange=()=>{if(sel.value)fillCity(pt,en,sel.value)};
+}
+function setupLoc(){
+  const P=$("#pais");
+  P.innerHTML=CT.map(c=>`<option${c[0]==="Brasil"?" selected":""}>${esc(c[0])}</option>`).join("");
+  P.onchange=buildLoc;buildLoc();
+}
+function nascVal(){const d=$("#nd").value,m=$("#nm").value,a=$("#na").value;if(!d||!m||!a)return"";const dt=new Date(+a,+m-1,+d);if(dt.getMonth()!==+m-1||dt>new Date())return"invalid";return a+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function setupDate(){
+  const Y=new Date().getFullYear();
+  $("#nm").innerHTML='<option value="">Mês</option>'+MES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+  $("#na").innerHTML='<option value="">Ano</option>'+Array.from({length:Y-1899},(_,i)=>`<option>${Y-i}</option>`).join("");
+  const dias=()=>{const m=+$("#nm").value,a=+$("#na").value||2000,n=m?new Date(a,m,0).getDate():31,cur=$("#nd").value;$("#nd").innerHTML='<option value="">Dia</option>'+Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join("");if(cur&&+cur<=n)$("#nd").value=cur};
+  const ag=()=>{const v=nascVal();$("#err").textContent=v&&v!=="invalid"&&age(v)<18?"O app é só para maiores de 18 anos.":""};
+  $("#nm").onchange=$("#na").onchange=()=>{dias();ag()};$("#nd").onchange=ag;dias();
+}
+const busy=(sel,on,txt)=>{const b=$(sel);if(!b)return;b.disabled=on;if(txt)b.textContent=txt};
+const tela=html=>{tabs.hidden=true;app.innerHTML=`<div style="margin-bottom:10px">${LOGO(60)}</div>`+html;window.scrollTo(0,0)};
+function authErr(e,em){
+  const m=((e&&e.message)||"").toLowerCase(),st=e&&e.status;
+  if(m.includes("invalid login"))return "E-mail ou senha incorretos.";
+  if(m.includes("not confirmed"))return "Você ainda não confirmou o e-mail. Abra o link que enviamos para "+em+".";
+  if(st===429||m.includes("rate limit")||m.includes("too many"))return "Muitos pedidos seguidos. Espere alguns minutos e tente de novo.";
+  if(m.includes("already registered"))return "Esse e-mail já tem conta. Toque em Entrar.";
+  if(m.includes("different from"))return "Escolha uma senha diferente da anterior.";
+  if(m.includes("at least")||m.includes("weak"))return "Escolha uma senha mais forte, com pelo menos 8 caracteres.";
+  if(m.includes("fetch")||m.includes("network"))return "Sem conexão. Confira a internet e tente de novo.";
+  return "Não deu certo agora. Tente de novo em instantes.";
+}
+async function reenviar(em,sel,txt){
+  busy(sel,true,"Enviando…");
+  let err=null;try{const r=await sb.auth.resend({type:"signup",email:em,options:{emailRedirectTo:location.origin+"/"}});err=r.error}catch(e){err=e}
+  busy(sel,false,txt);toast(err?"Espere um pouco antes de pedir de novo":"E-mail reenviado");
+}
+function entrar(msg){
+  tela(`<div class="hello">${PIPO(150)}</div><h1>Entrar no ${NAME}</h1><p class="muted">Use o e-mail e a senha da sua conta.</p>
+  <div class="card"><form id="lf" novalidate>
+  <label for="le">E-mail</label><input id="le" type="email" autocomplete="email" autocapitalize="none">
+  <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password">
+  <div class="muted" id="info" style="margin-top:8px"></div><div class="err" id="err" role="alert"></div><div id="rsw"></div>
+  <button class="alt full" type="submit" id="lb">Entrar</button></form>
+  <button class="ghost full" id="fg" type="button">Esqueci minha senha</button></div>
+  <p class="muted" style="text-align:center">Ainda não tem conta?</p><button class="ghost full" id="cr" type="button">Criar conta</button>`);
+  if(msg)$("#info").textContent=msg;
+  $("#cr").onclick=()=>onboarding("criar");$("#fg").onclick=esqueci;
+  $("#lf").onsubmit=async e=>{
+    e.preventDefault();
+    const em=$("#le").value.trim().toLowerCase(),pw=$("#lp").value,er=m=>{const x=$("#err");x.textContent=m;if(m){toast(m);try{x.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}}};
+    if(!em||!pw)return er("Digite o e-mail e a senha.");
+    er("");$("#rsw").innerHTML="";busy("#lb",true,"Entrando…");
+    let r;try{r=await sb.auth.signInWithPassword({email:em,password:pw})}catch(x){r={error:x}}
+    busy("#lb",false,"Entrar");
+    if(r.error){
+      er(authErr(r.error,em));
+      if(((r.error.message||"").toLowerCase()).includes("not confirmed")){$("#rsw").innerHTML='<button type="button" class="ghost full" id="rsb">Reenviar e-mail de confirmação</button>';$("#rsb").onclick=()=>reenviar(em,"#rsb","Reenviar e-mail de confirmação")}
+      return;
+    }
+    enter(r.data.user);
+  };
+}
+function esqueci(){
+  tela(`<h1>Recuperar senha</h1><p class="muted">Digite seu e-mail. Se ele tiver conta, enviamos um link para criar uma senha nova.</p>
+  <div class="card"><form id="ff" novalidate><label for="fe">E-mail</label><input id="fe" type="email" autocomplete="email" autocapitalize="none">
+  <div class="err" id="err" role="alert"></div><button class="alt full" type="submit" id="fb">Enviar link</button></form></div>
+  <button class="ghost full" id="vl" type="button">Voltar</button>`);
+  $("#vl").onclick=()=>entrar();
+  $("#ff").onsubmit=async e=>{
+    e.preventDefault();const em=$("#fe").value.trim().toLowerCase();
+    if(!/^\S+@\S+\.\S+$/.test(em))return $("#err").textContent="Digite um e-mail válido.";
+    busy("#fb",true,"Enviando…");
+    let r;try{r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/"})}catch(x){r={error:x}}
+    busy("#fb",false,"Enviar link");
+    if(r.error&&r.error.status===429)return $("#err").textContent=authErr(r.error,em);
+    entrar("Se esse e-mail tiver conta, enviamos o link. Abra o e-mail e volte aqui.");
+  };
+}
+function novaSenha(){
+  tela(`<h1>Nova senha</h1><p class="muted">Escolha uma senha nova para a sua conta.</p><div class="card"><form id="nf" novalidate>
+  <label for="n1">Nova senha</label><input id="n1" type="password" autocomplete="new-password">
+  <label for="n2">Repita a senha</label><input id="n2" type="password" autocomplete="new-password">
+  <div class="err" id="err" role="alert"></div><button class="alt full" type="submit" id="nb">Salvar senha</button></form></div>`);
+  $("#nf").onsubmit=async e=>{
+    e.preventDefault();const a=$("#n1").value,b=$("#n2").value,er=m=>{const x=$("#err");x.textContent=m;if(m){toast(m);try{x.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}}};
+    if(a.length<8)return er("A senha precisa ter pelo menos 8 caracteres.");
+    if(a!==b)return er("As duas senhas precisam ser iguais.");
+    busy("#nb",true,"Salvando…");
+    let r;try{r=await sb.auth.updateUser({password:a})}catch(x){r={error:x}}
+    busy("#nb",false,"Salvar senha");
+    if(r.error)return er(authErr(r.error,""));
+    recovery=false;try{history.replaceState(null,"",location.pathname)}catch(x){}
+    toast("Senha alterada");enter(r.data.user);
+  };
+}
+function confirmar(em){
+  tela(`<h1>Confirme seu e-mail</h1><div class="card"><p>Enviamos um link de confirmação para <b id="ce2"></b>.</p><p class="muted">Abra o e-mail, toque no link e depois volte aqui para entrar. Se não encontrar, olhe a caixa de spam.</p>
+  <button class="ghost full" id="rb" type="button">Reenviar e-mail</button><button class="alt full" id="ib" type="button">Já confirmei, entrar</button></div>`);
+  $("#ce2").textContent=em;$("#rb").onclick=()=>reenviar(em,"#rb","Reenviar e-mail");$("#ib").onclick=()=>entrar();
+}
+function falha(t){
+  tela(`<h1>Ops</h1><p class="muted" id="ft"></p><button class="alt full" id="tn" type="button">Tentar de novo</button><button class="ghost full" id="so" type="button">Sair da conta</button>`);
+  $("#ft").textContent=t;$("#tn").onclick=()=>location.reload();$("#so").onclick=sair;
+}
+function onboarding(modo){
+  modo=modo||"criar";const nova=modo==="criar";
+  tela(`<h1>Bem-vindo ao ${NAME}</h1><p class="muted">Aprenda finanças, negócios e IA conversando com professores IA todos os dias. Cada conversa rende XP, nível e conquistas.</p>
+  <div class="card"><h2>${nova?"Crie sua conta":"Complete seu perfil"}</h2><p class="muted">Leva menos de 1 minuto.</p><form id="f" novalidate>
+  <label for="nome">Nome</label><input id="nome" autocomplete="name">
+  <label for="nick">Nick (como os amigos vão te ver)</label><input id="nick" maxlength="20">
+  <label>Data de nascimento</label><div class="row3"><select id="nd" aria-label="Dia"></select><select id="nm" aria-label="Mês"></select><select id="na" aria-label="Ano"></select></div>
+  <label for="tel">Telefone (com DDD)</label><input id="tel" type="tel" autocomplete="tel">
+  <label for="pais">País</label><select id="pais"></select>
+  <div id="estw"></div><div id="cidw"></div>
+  <div id="outw" hidden><label for="outra">Digite o nome da sua cidade</label><input id="outra"></div>
+  ${nova?`<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" autocapitalize="none">
+  <label for="pw">Senha</label><input id="pw" type="password" autocomplete="new-password"><div class="muted">Pelo menos 8 caracteres.</div>
+  <label for="pw2">Repita a senha</label><input id="pw2" type="password" autocomplete="new-password">`:""}
+  <label class="chk"><input type="checkbox" id="termos"><span>Li e aceito os termos de uso e a política de privacidade.</span></label>
+  <label class="chk"><input type="checkbox" id="maior"><span>Confirmo que tenho 18 anos ou mais. O app é só para maiores de idade.</span></label>
+  <div class="err" id="err" role="alert"></div>
+  <button class="alt full" type="submit" id="sbm">${nova?"Criar conta":"Salvar e começar"}</button></form></div>
+  ${nova?'<button class="ghost full" id="jt" type="button">Já tenho conta</button>':""}`);
+  setupDate();setupLoc();
+  if(nova)$("#jt").onclick=()=>entrar();
+  $("#f").onsubmit=async e=>{
+    e.preventDefault();
+    const v=id=>{if(id==="nasc")return nascVal();const e=$("#"+id);if(!e)return "";if(id==="cidade"&&e.value==="__o")return $("#outra").value.trim();if(e.tagName==="SELECT")return e.value?e.selectedOptions[0].textContent:"";return e.value.trim()},er=m=>{const x=$("#err");x.textContent=m;if(m){toast(m);try{x.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}}};
+    if(!v("nome")||!v("nick")||!v("nasc")||!v("tel")||!v("pais")||!v("estado")||!v("cidade"))return er("Preencha todos os campos.");
+    if(v("nasc")==="invalid")return er("Essa data de nascimento não existe ou está no futuro.");
+    if(age(v("nasc"))<18)return er("O app é só para maiores de 18 anos.");
+    if(v("tel").replace(/\D/g,"").length<8)return er("Digite um telefone válido, com DDD.");
+    let em="",pw="";
+    if(nova){
+      em=v("email").toLowerCase();pw=$("#pw").value;
+      if(!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(em))return er("Digite um e-mail válido, como nome@gmail.com.");
+      const dom=em.split("@")[1],tipo={"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmail.con":"gmail.com","hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","outlok.com":"outlook.com","yahooo.com":"yahoo.com","yaho.com":"yahoo.com","icloud.con":"icloud.com"};
+      if(tipo[dom])return er("Será que o e-mail termina em @"+tipo[dom]+"? Confira o final do endereço.");
+      if(pw.length<8)return er("A senha precisa ter pelo menos 8 caracteres.");
+      if(pw!==$("#pw2").value)return er("As duas senhas precisam ser iguais.");
+    }
+    if(!$("#termos").checked)return er("Aceite os termos para continuar.");
+    if(!$("#maior").checked)return er("Confirme que você tem 18 anos ou mais.");
+    er("");
+    const meta={nome:v("nome"),nick:v("nick"),nasc:v("nasc"),tel:v("tel"),pais:v("pais"),estado:v("estado"),cidade:v("cidade")};
+    busy("#sbm",true,"Aguarde…");
+    if(!nova){const p=await criarPerfil(meta);if(p){montar(p,CUR);go("lobby")}return}
+    let r;try{r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+"/",data:meta}})}catch(x){r={error:x}}
+    busy("#sbm",false,"Criar conta");
+    if(r.error)return er(authErr(r.error,em));
+    const u=r.data&&r.data.user;
+    if(u&&u.identities&&u.identities.length===0)return er("Esse e-mail já tem conta. Toque em Já tenho conta e entre.");
+    if(r.data.session)return enter(u);
+    confirmar(em);
+  };
+}
+async function criarPerfil(m){
+  for(let i=0;i<6;i++){
+    const pid="TK-"+(Math.random().toString(36)+"00000").slice(2,7).toUpperCase();
+    let r;try{r=await sb.from("profiles").insert({id:UID,public_id:pid,nome:m.nome,nick:m.nick,nasc:m.nasc,tel:m.tel,pais:m.pais,estado:m.estado,cidade:m.cidade}).select().single()}catch(x){r={error:x}}
+    if(!r.error)return r.data;
+    if(r.error.code==="23505"){const x=await sb.from("profiles").select("*").eq("id",UID).maybeSingle();if(x.data)return x.data;continue}
+    break;
+  }
+  falha("Não consegui criar seu perfil. Confira a internet e tente de novo.");return null;
+}
+function montar(p,user){
+  const pr=p.progress||{};
+  S={u:{nome:p.nome,nick:p.nick,nasc:p.nasc,email:user.email,tel:p.tel,pais:p.pais,estado:p.estado,cidade:p.cidade},id:p.public_id,xp:p.xp||0,streak:p.streak||0,plano:p.plano||"gratis",chats:{}};
+  PK.forEach(k=>{if(pr[k]!==undefined)S[k]=pr[k]});
+  try{const L=JSON.parse(localStorage.getItem(LK())||"null");if(L&&L.S){S.chats=L.S.chats||{};if(L.dirty)["xp","streak"].concat(PK).forEach(k=>{if(L.S[k]!==undefined)S[k]=L.S[k]})}}catch(e){}
+  normS();
+}
+async function enter(user){
+  if(recovery)return;
+  UID=user.id;CUR=user;
+  tela('<p class="muted">Carregando seu perfil…</p>');
+  let r;try{r=await sb.from("profiles").select("*").eq("id",UID).maybeSingle()}catch(x){r={error:x}}
+  if(r.error)return falha("Não consegui carregar seu perfil. Confira a internet e tente de novo.");
+  let p=r.data;
+  if(!p){
+    const m=user.user_metadata||{};
+    if(!m.nome||!m.nick||!m.nasc)return onboarding("completar");
+    p=await criarPerfil(m);if(!p)return;
+  }
+  montar(p,user);go("lobby");
+}
+async function sair(){
+  const ok=await sync();
+  if(ok){try{localStorage.removeItem(LK())}catch(e){}}
+  try{await sb.auth.signOut()}catch(e){}
+  location.reload();
+}
+async function boot(){
+  if(!sb){tela('<h1>Sem conexão</h1><p class="muted">Não consegui carregar o serviço de login. Confira a internet e recarregue a página.</p><button class="alt full" onclick="location.reload()">Recarregar</button>');return}
+  sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(novaSenha,0)}});
+  let r;try{r=await sb.auth.getSession()}catch(x){r={data:{}}}
+  const s=r.data&&r.data.session;
+  if(recovery){novaSenha();return}
+  if(s)return enter(s.user);
+  entrar();
+}
+
+const TOUR=[
+["lobby","Boas-vindas","Oi, eu sou o Atlas! Vou te levar por todo o "+NAME+" em um minuto."],
+["lobby","Início","Aqui é o Início: seu XP, seu nível, os dias seguidos de estudo e a missão do dia."],
+["aulas","Aulas","São 10 temas, como finanças, negócios, startups e IA. Cada um tem um professor IA só dele."],
+["aulas","Conversa","Dentro da aula você conversa com o professor por texto ou por voz. Cada mensagem vale XP."],
+["pratica","Prática","Aqui você testa o que aprendeu com ferramentas, como orçamento do mês e juros compostos. Cada uma dá XP."],
+["amigos","Amigos","Cada pessoa tem um ID que começa com TK-. Adicione os amigos pelo ID e compare o progresso."],
+["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 10 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
+["lobby","Pronto!","É isso! Sua missão do dia já está te esperando. Bora estudar?"]];
+let tourI=0;
+function bindTour(force){
+  if(force){tourI=0;const p=$("#pov");if(p)p.remove()}else if(S.tour||$("#pov"))return;
+  const o=document.createElement("div");o.id="pov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Apresentação do Atlas");
+  document.body.appendChild(o);
+  const fin=()=>{S.tour=1;save();o.remove();go("lobby")};
+  const draw=()=>{
+    const st=TOUR[tourI],f=tourI===0?" first":"";
+    if(tourI>0&&tab!==st[0])go(st[0]);
+    o.innerHTML=`<div class="pb${f}"><div class="ptag">${st[1]}</div><div id="tt"></div><div class="dots">${TOUR.map((_,i)=>`<i class="${i===tourI?"on":""}"></i>`).join("")}</div></div><div class="pbig ${tourI===0?"first":tourI%2?"inl":"inr"}">${PIPO(tourI===0?190:150)}</div><div class="row${f}"><button class="ghost" id="tskip" type="button">Pular</button><button class="alt" id="tnext" type="button">${tourI===TOUR.length-1?"Começar":"Próximo"}</button></div>`;
+    $("#tt").textContent=st[2];
+    $("#tskip").onclick=fin;
+    $("#tnext").onclick=()=>{if(tourI>=TOUR.length-1)fin();else{tourI++;draw()}};
+  };
+  draw();
+}
+function goPlanos(){stop();save();go("perfil");setTimeout(()=>{const e=$("#planos");if(e)e.scrollIntoView()},60)}
+function lobby(){
+  const hoje=day(),ontem=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  if(S.last!==hoje){S.streak=S.last===ontem?(S.streak||0)+1:1;S.last=hoje;save()}
+  const r=left(),us=S.us||0,p=S.xp%100,next=L.findIndex((l,i)=>!S.done.includes(i)),nx=next<0?0:next,n=L[nx];
+  const G=[["Estudar 10 minutos",Math.min(us/600,1),Math.min(Math.floor(us/60),10)+"/10 min"],["Mandar 5 mensagens",Math.min((S.mt||0)/5,1),Math.min(S.mt||0,5)+"/5"],["Completar os "+plan().min+" minutos",Math.min(us/LIM(),1),Math.min(Math.floor(us/60),plan().min)+"/"+plan().min+" min"]];
+  const W=[6,5,4,3,2,1,0].map(k=>{const d=new Date(Date.now()-k*864e5),s=d.toISOString().slice(0,10);return `<span class="${S.dl.includes(s)?"on":""}">${"DSTQQSS"[d.getDay()]}</span>`}).join("");
+  const B=[["🌟","Primeiro passo","1 aula",S.done.length>=1],["🔥","Em chamas","3 dias seguidos",(S.streak||1)>=3],["📚","Meio caminho","5 aulas",S.done.length>=5],["🤝","Social","1 amigo",S.friends.length>=1],["⚡","Nível 3","200 XP",S.xp>=200],["🏆","Mestre","10 aulas",S.done.length>=10]];
+  const tour="";
+  app.innerHTML=`<div class="top"><div class="av">${esc(S.u.nome.trim()[0].toUpperCase())}</div><div><h1 style="font-size:1.4rem">Oi, ${esc(S.u.nome.trim().split(" ")[0])} 👋</h1><div class="muted">Vamos estudar hoje?</div></div><div class="lv">Nível ${lvl()}</div></div>
+  <div style="height:14px"></div>${tour}
+  <div class="hero"><div class="muted" style="color:#B9C4DB">Seu progresso</div><div class="xp">${S.xp} XP</div><div>Faltam ${100-p} XP para o nível ${lvl()+1}</div>
+  <div class="pbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>
+  <span class="chip">🔥 ${S.streak||1} ${(S.streak||1)>1?"dias seguidos":"dia"}</span><div class="week">${W}</div></div>
+  <div class="card mission"><div class="muted">${next<0?"Tudo concluído":"Continue de onde parou"}</div><div class="top" style="margin-top:8px"><div class="ring" style="--p:${mi(nx)*10}"><span>${n.e}</span></div><div><h3>${n.t}</h3><div class="muted">Prof. ${n.p} · ${mi(nx)}/10 min</div></div></div><button class="alt full" id="go">${next<0?"Revisar aula":"Continuar aula"}</button><div class="muted" style="margin-top:8px">Hoje ainda restam ${Math.floor(r/60)} min de conversa.</div></div>
+  ${S.plano&&S.plano!=="gratis"?"":`<div class="card up"><h2>⚡ Quer estudar mais?</h2><p class="muted">Seu plano Grátis tem ${plan().min} min por dia e aulas mais simples. Veja os planos com mais tempo e aulas melhores.</p><button class="alt full" id="upg">Ver planos</button></div>`}
+  <div class="sec"><h2>Metas de hoje</h2><p class="muted">Cumpra as 3 para manter a sequência.</p></div>
+  <div class="card">${G.map(g=>`<div class="goal"><div class="gt"><span>${g[1]>=1?"✅":"🎯"} ${g[0]}</span><b>${g[2]}</b></div><div class="pbar"><i style="width:${g[1]*100}%"></i></div></div>`).join("")}</div>
+  <div class="sec"><h2>Atalhos</h2></div>
+  <div class="qa"><button class="ghost" data-a="chat"><span>🎙️</span>Falar com professor<small>Continue a conversa</small></button><button class="ghost" data-a="quiz"><span>🎯</span>Desafio relâmpago<small>Uma pergunta, +30 XP</small></button><button class="ghost" data-a="amigos"><span>🤝</span>Convidar amigo<small>Compartilhe seu ID</small></button><button class="ghost" data-a="pratica"><span>🧪</span>Praticar<small>Simuladores de dinheiro</small></button></div>
+  <div class="sec"><h2>Conquistas</h2><p class="muted">${B.filter(b=>b[3]).length} de ${B.length} desbloqueadas.</p></div>
+  <div class="badges">${B.map(b=>`<div class="badge ${b[3]?"":"off"}"><span>${b[0]}</span>${b[1]}<small>${b[2]}</small></div>`).join("")}</div>
+  <div class="card" style="margin-top:14px"><div class="mrow"><div class="mpipo">${PIPO(64)}</div><div class="bubble"><b>Dica do Atlas</b><div style="margin-top:4px">${DICAS[new Date().getDate()%DICAS.length]}</div></div></div><button class="ghost full" id="rv" type="button">▶ Ver a apresentação do Atlas</button></div>`;
+  bindTour();
+  const rv=$("#rv");if(rv)rv.onclick=()=>bindTour(true);
+  $("#go").onclick=()=>{open=nx;go("aulas")};
+  const ug=$("#upg");if(ug)ug.onclick=()=>goPlanos();
+  app.querySelectorAll(".qa button").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="chat"){open=nx;go("aulas")}else if(a==="quiz"){go("aulas");quiz(nx)}else go(a)});
+}
+
+function aulas(){
+  if(open!==null)return intro(open);
+  const r=left();
+  app.innerHTML=`<h1>Aulas</h1><p class="muted">Converse com um professor IA em cada tema. Estudar 10 minutos conclui a aula.</p>
+  <div class="card"><div class="gt"><span>⏱️ Tempo de hoje</span><b>${Math.floor((LIM()-r)/60)}/${plan().min} min</b></div><div class="pbar"><i style="width:${(LIM()-r)*100/LIM()}%"></i></div></div>`+
+  CAT.map((c,ci)=>`<div class="sec"><h2>${c[0]}</h2><p class="muted">${c[1]}</p></div>`+L.map((l,i)=>l.c===ci?`<button class="lesson" data-i="${i}"><div class="ring" style="--p:${mi(i)*10}"><span>${l.e}</span></div><div><b>${l.t}</b><small>Prof. ${l.p} · ${l.d}</small><span class="st ${S.done.includes(i)?"dn":mi(i)>0?"go":""}">${S.done.includes(i)?"Concluída ✓":mi(i)>0?mi(i)+"/10 min":"Novo"}</span></div></button>`:"").join("")).join("");
+  app.querySelectorAll(".lesson").forEach(b=>b.onclick=()=>{open=+b.dataset.i;aulas();window.scrollTo(0,0)});
+}
+
+function intro(i){
+  const l=L[i],m=mi(i);
+  app.innerHTML=`<button class="ghost sm" id="back">‹ Voltar às aulas</button>
+  <div class="card"><div class="top"><div class="ring" style="--p:${m*10}"><span>${l.e}</span></div><div><h1 style="font-size:1.4rem">${l.t}</h1><div class="muted">Com o prof. ${l.p} · ${CAT[l.c][0]}</div></div></div><div class="pbar"><i style="width:${m*10}%"></i></div><div class="muted" style="margin-top:6px">${m}/10 min estudados${S.done.includes(i)?" · concluída ✓":""}</div></div>
+  <div class="card"><h2>O que você vai aprender</h2><ul class="ul">${l.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="stats3"><div class="card"><b>10 min</b><span class="muted">concluem</span></div><div class="card"><b>+50 XP</b><span class="muted">ao concluir</span></div><div class="card"><b>+30 XP</b><span class="muted">no desafio</span></div></div>
+  <button class="alt full" id="chat">💬 Começar conversa com o prof. ${l.p}</button>
+  <button class="ghost full" id="qz">🎯 Desafio relâmpago</button>`;
+  $("#back").onclick=()=>{open=null;aulas();window.scrollTo(0,0)};
+  $("#chat").onclick=()=>aula(i);
+  $("#qz").onclick=()=>quiz(i);
+}
+
+function aula(i){
+  const l=L[i],H=S.chats[i]=S.chats[i]||[];let busy=false;
+  if(!H.length)H.push({r:"a",t:"Oi! Eu sou "+l.p+" e vou te ajudar com "+l.t.toLowerCase()+". Pra começar: o que você já sabe sobre esse assunto?"});
+  app.innerHTML=`<button class="ghost sm" id="back">‹ Voltar</button>
+  <div class="card"><div class="top"><div class="ring" style="--p:${mi(i)*10}"><span>${l.e}</span></div><div><h3>Prof. ${l.p}</h3><div class="muted">${l.t}</div></div><button class="ghost sm lv" id="vz" style="margin:0 0 0 auto" aria-label="Voz do professor"></button></div>
+  <div class="gt" style="margin-top:12px"><span id="tm"></span></div><div class="pbar"><i id="tb"></i></div></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips">${["Explica de outro jeito","Dá um exemplo","Me testa","Faz um resumo"].map(c=>`<button type="button" class="ghost chip2">${c}</button>`).join("")}</div>
+  <form id="cf" class="cf"><button type="button" class="ghost" id="mic" aria-label="Falar">🎤</button><input id="ci" placeholder="Escreva ou fale com o professor" autocomplete="off"><button class="alt" type="submit" id="cs">Enviar</button></form>
+  <div class="err" id="ce" role="alert"></div>`;
+  const vz=()=>{$("#vz").textContent=S.voz===false?"🔇 Voz":"🔊 Voz"};vz();
+  $("#vz").onclick=()=>{S.voz=S.voz===false;save();vz();if(S.voz===false)try{speechSynthesis.cancel()}catch(e){}};
+  const say=t=>{if(S.voz===false||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";speechSynthesis.speak(u)}catch(e){}};
+  const draw=()=>{const m=$("#msgs");m.innerHTML="";H.forEach(x=>{const d=document.createElement("div");d.className="msg "+x.r;d.textContent=x.t;m.appendChild(d)});window.scrollTo(0,document.body.scrollHeight)};
+  const upd=()=>{const r=left();$("#tm").textContent=r>0?"⏱️ Tempo de hoje: "+mmss(r)+" restantes":"Seus "+plan().min+" minutos de hoje acabaram.";$("#tb").style.width=((LIM()-r)*100/LIM())+"%";if(r<=0&&S.plano!=="familia"&&!$("#up2")){$("#ce").innerHTML='<button class="alt sm" id="up2">⚡ Fazer upgrade para estudar mais</button>';$("#up2").onclick=goPlanos}$("#ci").disabled=$("#cs").disabled=r<=0};
+  draw();upd();clearInterval(tmr);
+  tmr=setInterval(()=>{if(document.hidden||left()<=0){upd();return}S.us++;S.m[i]=(S.m[i]||0)+1;if(!S.dl.includes(day()))S.dl.push(day());if(S.m[i]===600&&!S.done.includes(i)){S.done.push(i);S.xp+=50;toast("🎉 Aula concluída! +50 XP");H.push({r:"s",t:"Aula concluída! +50 XP"});draw()}if(S.us%10===0)save();upd()},1000);
+  $("#back").onclick=()=>{stop();save();intro(i);window.scrollTo(0,0)};
+  app.querySelectorAll(".chip2").forEach(b=>b.onclick=()=>{$("#ci").value=b.textContent;$("#cf").requestSubmit()});
+  (async()=>{
+    const d=window.claude&&await window.claude.use("dictation"),mic=$("#mic");if(!mic)return;let on=false,base="";
+    if(!d){
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){mic.onclick=()=>{$("#ce").textContent="O microfone não funciona aqui. Toque no campo de texto e use o microfone do teclado do celular."};return}
+      const rec=new SR();rec.lang="pt-BR";rec.interimResults=true;
+      rec.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;$("#ci").value=t};
+      rec.onend=()=>{on=false;mic.textContent="🎤";if($("#ci")&&$("#ci").value.trim())$("#cf").requestSubmit()};
+      rec.onerror=()=>{on=false;mic.textContent="🎤";$("#ce").textContent="Não consegui ouvir. Toque no microfone de novo ou use o microfone do teclado."};
+      mic.onclick=()=>{if(on){rec.stop();return}try{$("#ce").textContent="";rec.start();on=true;mic.textContent="⏹️"}catch(x){}};
+      return;
+    }
+    d.onPartial(({text})=>{$("#ci").value=(base+" "+text).trim()});
+    d.onFinal(({text})=>{base=(base+" "+text).trim();$("#ci").value=base});
+    d.onState(({state})=>{on=state==="listening";mic.textContent=on?"⏹️":"🎤";if(!on&&$("#ci")&&$("#ci").value.trim()){base="";$("#cf").requestSubmit()}});
+    mic.onclick=()=>{on?d.stop():d.start().catch(()=>{})};
+  })();
+  $("#cf").onsubmit=async e=>{
+    e.preventDefault();const v=$("#ci").value.trim();if(!v||busy||left()<=0)return;
+    $("#ci").value="";$("#ce").textContent="";H.push({r:"u",t:v});S.xp+=5;toast("+5 XP");S.mt=(S.mt||0)+1;H.push({r:"a",t:"..."});draw();busy=true;
+    try{
+      const sm=window.claude&&await window.claude.use("sample").catch(()=>null);
+      let txt;
+      if(sm){
+        const hist=H.slice(0,-1).filter(x=>x.r!=="s").slice(-12).map(x=>(x.r==="u"?"Aluno: ":"Professor: ")+x.t).join("\n");
+        const r=await sm(PROMPT(l)+"\n\nConversa:\n"+hist+"\nProfessor:",{cache:false,modelTier:QUAL[S.plano||"gratis"][1],onText:({text})=>{H[H.length-1].t=text;draw()}});
+        txt=r.text;
+      }else{
+        const ses=sb&&(await sb.auth.getSession()).data.session;if(!ses)throw{code:"auth"};
+        const res=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token},body:JSON.stringify({prof:l.p,mat:l.t,ideia:l.x,hist:H.slice(0,-1).filter(x=>x.r!=="s").slice(-12).map(x=>({r:x.r,t:x.t}))})});
+        if(res.status===404)throw{code:"none"};if(res.status===429)throw{code:"rate_limited"};if(!res.ok)throw{code:"err"};
+        txt=(await res.json()).text;
+      }
+      H[H.length-1].t=txt;say(txt);
+    }catch(x){
+      H.pop();
+      $("#ce").textContent=x&&x.code==="not_granted"?"Permita o acesso para conversar com o professor.":x&&x.code==="rate_limited"?"Muita gente usando agora. Tente de novo em instantes.":x&&x.code==="none"?"O professor IA ainda não está ligado.":"Não consegui responder. Envie a mensagem de novo.";
+    }
+    busy=false;if(H.length>30)H.splice(0,H.length-30);save();draw();
+  };
+}
+
+function quiz(i){
+  stop();const l=L[i];
+  app.innerHTML=`<button class="ghost sm" id="back">‹ Voltar</button><h1>🎯 Desafio relâmpago</h1><p class="muted">${l.t} · acertando pela primeira vez você ganha +30 XP.</p>
+  <div class="card"><h2>${l.q}</h2><div>${l.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><div id="fb" role="status" style="margin-top:12px"></div></div>`;
+  $("#back").onclick=()=>{open=i;go("aulas")};
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;
+    if(k===l.a){
+      b.classList.add("good");
+      if(!S.q[i]){S.q[i]=1;S.xp+=30;toast("🎯 +30 XP");save();$("#fb").innerHTML='<span class="ok">Correto! +30 XP</span>'}
+      else $("#fb").innerHTML='<span class="ok">Correto! Você já ganhou o XP deste desafio.</span>';
+      app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    }else{b.classList.add("bad");b.disabled=true;$("#fb").textContent="Quase. Tente outra opção."}
+  });
+}
+
+function amigos(){
+  app.innerHTML=`<h1>Amigos</h1><p class="muted">Estude junto: troque IDs com seus amigos para se adicionarem.</p>
+  <div class="card"><div class="muted">Seu ID</div><div class="myid">${S.id}</div><div class="row"><button class="alt" id="cp">📋 Copiar ID</button><button class="ghost" id="sh">📤 Compartilhar</button></div></div>
+  <div class="card"><h2>Adicionar amigo</h2><label for="aid">ID do amigo</label><input id="aid" placeholder="TK-XXXXX" autocapitalize="characters"><div class="err" id="aerr" role="alert"></div><button class="full" id="add">➕ Adicionar</button></div>
+  <div class="card"><h2>Seus amigos (${S.friends.length})</h2>${S.friends.length?S.friends.map(f=>`<div class="friend">${esc(f)}</div>`).join(""):'<p class="muted" style="margin:0">Você ainda não adicionou ninguém. Peça o ID de um amigo.</p>'}</div>
+  <p class="muted">Veja o XP dos seus amigos na aba Ranking.</p>`;
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(S.id);toast("ID copiado")}catch(e){toast("Selecione e copie o ID")}};
+  $("#sh").onclick=async()=>{const t="Entra no "+NAME+" e me adiciona! Meu ID: "+S.id;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast("Convite copiado")}}catch(e){}};
+  $("#add").onclick=async()=>{
+    const v=$("#aid").value.trim().toUpperCase(),er=m=>{$("#aerr").textContent=m};
+    if(!/^TK-[A-Z0-9]{5}$/.test(v))return er("Use o formato TK-XXXXX.");
+    if(v===S.id)return er("Esse é o seu próprio ID.");
+    if(S.friends.includes(v))return er("Esse amigo já foi adicionado.");
+    let nk="";
+    try{const r=await sb.rpc("buscar_amigo",{p_id:v});if(!r.error){if(!r.data||!r.data.length)return er("Não achei ninguém com esse ID. Confira com seu amigo.");nk=r.data[0].nick}}catch(e){}
+    S.friends.push(v);save();toast(nk?"Amigo adicionado: "+nk:"Amigo adicionado");amigos();
+  };
+}
+
+const brl=v=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(v);
+function pratica(){
+  app.innerHTML=`<h1>Prática</h1><p class="muted">Teste o que você aprende. Mexa nos números e veja o resultado na hora. Cada ferramenta rende +20 XP na primeira vez que você usa.</p>
+  <div class="card"><h2>🧮 Orçamento do mês</h2><p class="muted">A regra 50/30/20 sugere 50% para necessidades, 30% para desejos e 20% para guardar.</p>
+  <label for="rn">Renda do mês (R$)</label><input id="rn" type="number" inputmode="decimal" value="3000" min="0">
+  <label for="s1">Necessidades: <b id="v1"></b></label><input type="range" id="s1" min="0" max="100" value="50">
+  <label for="s2">Desejos: <b id="v2"></b></label><input type="range" id="s2" min="0" max="100" value="30">
+  <label>Guardar: <b id="v3"></b></label><div class="pbar"><i id="b3"></i></div><p id="vd" style="margin:12px 0 0"></p></div>
+  <div class="card"><h2>📈 Juros compostos</h2><p class="muted">Veja quanto um valor guardado todo mês pode virar com o tempo.</p>
+  <label for="pm">Guardar por mês (R$)</label><input id="pm" type="number" inputmode="decimal" value="300" min="0">
+  <label for="tx">Rendimento ao ano (%)</label><input id="tx" type="number" inputmode="decimal" value="10" min="0" max="100">
+  <label for="an">Por quantos anos: <b id="va"></b></label><input type="range" id="an" min="1" max="40" value="10">
+  <svg id="gr" viewBox="0 0 300 150" width="100%" style="margin-top:12px" role="img" aria-label="Gráfico da evolução do dinheiro"></svg>
+  <div class="muted" id="lg"></div><p id="rs2" style="margin:10px 0 0"></p>
+  <p class="muted" style="margin:10px 0 0">Simulação educativa. Não é recomendação de investimento, e os rendimentos reais variam.</p></div>`;
+  const n=id=>Math.max(0,parseFloat($("#"+id).value)||0);
+  const bonus=k=>{if(!S[k]){S[k]=1;S.xp+=20;save();toast("🧪 +20 XP")}};
+  const orc=e=>{let a=+$("#s1").value,b=+$("#s2").value;if(a+b>100){b=100-a;$("#s2").value=b}const c=100-a-b,r=n("rn");
+    $("#v1").textContent=a+"% · "+brl(r*a/100);$("#v2").textContent=b+"% · "+brl(r*b/100);$("#v3").textContent=c+"% · "+brl(r*c/100);$("#b3").style.width=c+"%";
+    $("#vd").textContent=c>=20?"✅ Você guarda 20% ou mais. Bom ritmo.":"⚠️ Você guarda só "+c+"%. Tente chegar a pelo menos 20%.";
+    if(e&&e.type&&c>=20&&r>0)bonus("pr1")};
+  const jur=e=>{const pm=n("pm"),tx=n("tx"),an=+$("#an").value;$("#va").textContent=an+(an>1?" anos":" ano");
+    const r=Math.pow(1+tx/100,1/12)-1,fv=m=>r?pm*((Math.pow(1+r,m)-1)/r):pm*m,inv=[],tot=[];
+    for(let y=0;y<=an;y++){inv.push(pm*12*y);tot.push(fv(y*12))}
+    const mx=Math.max(tot[an],1),X=y=>10+280*y/an,Y=v=>140-130*v/mx,pl=a=>a.map((v,y)=>X(y).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+    $("#gr").innerHTML=`<polyline points="${pl(inv)}" fill="none" stroke="#9AA1AD" stroke-width="2.5"/><polyline points="${pl(tot)}" fill="none" stroke="#2DD4A0" stroke-width="3"/>`;
+    $("#lg").textContent="Cinza: o que você guardou. Verde: com rendimento.";
+    $("#rs2").innerHTML=`Em ${an} ${an>1?"anos":"ano"} você guardaria <b>${brl(inv[an])}</b> e teria cerca de <b style="color:var(--mint)">${brl(tot[an])}</b>.`;
+    if(e&&e.type&&pm>0)bonus("pr2")};
+  ["rn","s1","s2"].forEach(i=>$("#"+i).oninput=orc);["pm","tx","an"].forEach(i=>$("#"+i).oninput=jur);
+  orc();jur();
+}
+const planCard=(k,p)=>{const cur=(S.plano||"gratis")===k;return `<div class="card plan ${cur?"cur":""} ${k==="familia"?"best":""}"><div class="gt"><h3>${p.n}${k==="familia"?" ⭐":""}</h3><b>${p.pr?"R$ "+p.pr+"/mês":"Grátis"}</b></div><ul class="ul"><li>⏱️ ${fmt(p.min)} de aula por dia</li><li>${p.q}</li><li class="muted">Mais privilégios em breve</li></ul><button class="ghost full" data-p="${k}" disabled>${cur?"Plano atual":"Em breve"}</button></div>`};
+function perfil(){
+  const u=S.u,tot=Math.floor(Object.values(S.m).reduce((a,b)=>a+b,0)/60);
+  app.innerHTML=`<div class="top"><div class="av">${esc(u.nome.trim()[0].toUpperCase())}</div><div><h1 style="font-size:1.4rem">${esc(u.nome)}</h1><div class="muted">@${esc(u.nick)} · ${esc(u.cidade)}, ${esc(u.estado)}</div></div></div>
+  <div class="stats3" style="margin-top:16px"><div class="card"><b>${lvl()}</b><span class="muted">nível</span></div><div class="card"><b>${tot}</b><span class="muted">min estudados</span></div><div class="card"><b>${S.done.length}/10</b><span class="muted">aulas</span></div></div>
+  <div class="sec" id="planos"><h2>Planos</h2><p class="muted">Seu plano atual: <b>${plan().n}</b> · ${fmt(plan().min)} por dia. Escolha o que combina com você.</p></div>
+  ${Object.entries(PLANS).map(([k,p])=>planCard(k,p)).join("")}
+  <p class="muted">Os planos pagos ainda não estão à venda. Por enquanto, todas as contas começam no Grátis.</p>
+  <div class="card"><h2>Configurações</h2><label class="chk"><input type="checkbox" id="vzc" ${S.voz!==false?"checked":""}><span>O professor fala as respostas em voz alta</span></label></div>
+  <div class="card"><h2>Seus dados</h2><div class="kv"><span>E-mail</span><span>${esc(u.email)}</span></div><div class="kv"><span>Telefone</span><span>${esc(u.tel)}</span></div><div class="kv"><span>País</span><span>${esc(u.pais)}</span></div><div class="kv"><span>Nascimento</span><span>${esc(u.nasc)}</span></div></div>
+  <button class="ghost full" id="rv2" type="button">▶ Ver a apresentação do Atlas</button><button class="ghost full" id="rs">Sair da conta</button>`;
+  $("#vzc").onchange=e=>{S.voz=e.target.checked;save()};
+  $("#rv2").onclick=()=>bindTour(true);
+  $("#rs").onclick=sair;
+}
+
+
+let rkScope="global";
+function medal(n){return n===1?"🥇":n===2?"🥈":n===3?"🥉":n}
+function ranking(){
+  app.innerHTML=`<h1>Ranking</h1><p class="muted">Quem mais estudou. Só aparecem nick, país e XP.</p>
+  <div class="seg" id="seg"><button type="button" data-s="global">🌍 Global</button><button type="button" data-s="pais">📍 Meu país</button><button type="button" data-s="amigos">👥 Amigos</button></div>
+  <div id="rk"><p class="muted">Carregando…</p></div>`;
+  const mark=()=>$("#seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===rkScope));
+  $("#seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{rkScope=b.dataset.s;mark();rkLoad()});
+  mark();rkLoad();
+}
+async function rkLoad(){
+  const box=$("#rk"),sc=rkScope;if(!box)return;
+  box.innerHTML='<p class="muted">Carregando…</p>';
+  await sync();
+  let rows=[],pos=null;
+  try{
+    if(sc==="amigos"){const r=await sb.rpc("ranking_amigos",{p_ids:S.friends});if(r.error)throw r.error;rows=r.data||[]}
+    else{const pa=sc==="pais"?S.u.pais:null;const [a,b]=await Promise.all([sb.rpc("ranking_top",{p_pais:pa}),sb.rpc("minha_posicao",{p_pais:pa})]);if(a.error)throw a.error;rows=a.data||[];pos=b.error?null:b.data}
+  }catch(e){if(sc!==rkScope||!$("#rk"))return;box.innerHTML='<div class="card"><h2>Ranking indisponível</h2><p class="muted">Não consegui carregar agora. Confira a internet e tente de novo. Se for a primeira vez, o ranking ainda precisa ser ativado no servidor.</p><button class="alt full" id="rkr" type="button">Tentar de novo</button></div>';$("#rkr").onclick=rkLoad;return}
+  if(sc!==rkScope||!$("#rk"))return;
+  const me=r=>r.nick===S.u.nick&&r.xp===S.xp,L=r=>Math.floor(r.xp/100)+1;
+  if(sc==="amigos"){const i=rows.findIndex(me);pos=i<0?null:i+1}
+  if(sc==="amigos"&&rows.length<=1){box.innerHTML=`<div class="card" style="text-align:center"><div class="hello" style="margin:0">${PIPO(110)}</div><h2>Ainda sem amigos no ranking</h2><p class="muted">Adicione amigos pelo ID na aba Amigos. Eles aparecem aqui com o XP de cada um.</p><button class="alt full" id="rkg" type="button">Ir para Amigos</button></div>`;$("#rkg").onclick=()=>go("amigos");return}
+  const top=rows.slice(0,3),rest=rows.slice(3);
+  const pod=top.length===3?`<div class="podium">${[1,0,2].map(i=>{const r=top[i];return `<div class="pd p${i+1}${me(r)?" me":""}"><div class="pdm">${medal(i+1)}</div><div class="rav">${esc((r.nick||"?")[0].toUpperCase())}</div><b>${esc(r.nick)}</b><small>${r.xp} XP</small><div class="pdb"></div></div>`}).join("")}</div>`:"";
+  const list=(top.length===3?rest:rows).map((r,k)=>{const n=(top.length===3?4:1)+k;return `<div class="rk${me(r)?" me":""}"><span class="rkp">${medal(n)}</span><span class="rav">${esc((r.nick||"?")[0].toUpperCase())}</span><div class="rkn"><b>${esc(r.nick)}${me(r)?" (você)":""}</b><small>${esc(r.pais||"")} · Nível ${L(r)}</small></div><b class="rkx">${r.xp} XP</b></div>`}).join("");
+  const mine=`<div class="card mission" style="display:flex;align-items:center;gap:12px"><div class="mpipo">${PIPO(56)}</div><div><div class="muted">${sc==="global"?"No mundo":sc==="pais"?"No seu país":"Entre os amigos"}</div><h2 style="margin:0">${pos?"Você está em "+pos+"º":"Sua posição aparece após sincronizar"}</h2><div class="muted">${S.xp} XP · Nível ${lvl()}</div></div></div>`;
+  box.innerHTML=mine+pod+(list?`<div class="card" style="padding:6px 14px">${list}</div>`:"")+(rows.length?"":'<p class="muted">Ninguém no ranking ainda.</p>');
+}
+function go(t){
+  stop();tab=t;if(t!=="aulas")open=null;
+  tabs.hidden=false;
+  tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t));
+  ({lobby,amigos,aulas,pratica,perfil,ranking})[t]();window.scrollTo(0,0);
+}
+tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{open=null;go(b.dataset.t)});
+$("#splash .lg").innerHTML=PIPO(200);$("#splash .nm").textContent=NAME;setTimeout(()=>$("#splash").classList.add("off"),1800);
+boot();
+</script>
+</body>
+</html>

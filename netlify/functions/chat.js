@@ -1,0 +1,110 @@
+// Professor de IA do TekAi.
+// Confere se o usuário está logado, descobre o plano dele no banco e chama a IA.
+// A chave da IA fica só no Netlify (variável ANTHROPIC_API_KEY), nunca no app.
+
+const SB_URL = process.env.SB_URL || "https://mvgqsrdwwivlnrprruxf.supabase.co";
+const SB_KEY = process.env.SB_KEY || "sb_publishable_R0HggDLNBXmJFtSGxi5yuw_IufufXqV";
+
+const MODELOS = {
+  gratis: "claude-haiku-5-5",
+  basica: "claude-sonnet-5-5",
+  experiente: "claude-sonnet-5-5",
+  familia: "claude-sonnet-5-5",
+};
+const MAX_TOKENS = { gratis: 200, basica: 400, experiente: 600, familia: 800 };
+const QUAL = {
+  gratis: "Qualidade do plano grátis: responda de forma bem curta e simples, em até 2 frases, sem aprofundar e sem desafios. Se o aluno quiser mais detalhes, diga que o aprofundamento está nos planos pagos.",
+  basica: "Responda de forma clara e completa, em até 4 frases, com um exemplo prático.",
+  experiente: "Aprofunde: em até 6 frases, traga informações precisas, números e exemplos reais e conecte com decisões práticas.",
+  familia: "Dê a melhor aula possível: em até 8 frases, com explicação profunda, exemplos reais, analogias, um mini plano de estudo e desafios progressivos, adaptando-se ao aluno.",
+};
+
+const resp = (status, obj) => ({
+  statusCode: status,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(obj),
+});
+const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") return resp(405, { erro: "metodo" });
+  if (!process.env.ANTHROPIC_API_KEY) return resp(500, { erro: "sem_chave" });
+
+  // 1) quem é o usuário? (token de login do Supabase)
+  const h = event.headers || {};
+  const auth = h.authorization || h.Authorization || "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!token) return resp(401, { erro: "sem_login" });
+
+  let uid;
+  try {
+    const r = await fetch(SB_URL + "/auth/v1/user", {
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + token },
+    });
+    if (!r.ok) return resp(401, { erro: "login_invalido" });
+    uid = (await r.json()).id;
+    if (!uid) return resp(401, { erro: "login_invalido" });
+  } catch (e) {
+    return resp(502, { erro: "supabase" });
+  }
+
+  // 2) qual é o plano dele? (lido do banco, não do app, para não dar para burlar)
+  let plano = "gratis";
+  try {
+    const r = await fetch(
+      SB_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid) + "&select=plano",
+      { headers: { apikey: SB_KEY, Authorization: "Bearer " + token } }
+    );
+    if (r.ok) {
+      const a = await r.json();
+      if (a[0] && MODELOS[a[0].plano]) plano = a[0].plano;
+    }
+  } catch (e) {}
+
+  // 3) monta a conversa
+  let b;
+  try { b = JSON.parse(event.body || "{}"); } catch (e) { return resp(400, { erro: "corpo" }); }
+  const prof = cut(b.prof, 60), mat = cut(b.mat, 80), ideia = cut(b.ideia, 400);
+  const msgs = [];
+  for (const m of (Array.isArray(b.hist) ? b.hist : []).slice(-12)) {
+    const role = m && m.r === "u" ? "user" : m && m.r === "a" ? "assistant" : null;
+    const text = cut(m && m.t, 1000).trim();
+    if (!role || !text) continue;
+    if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += "\n" + text;
+    else msgs.push({ role, content: text });
+  }
+  while (msgs.length && msgs[0].role !== "user") msgs.shift();
+  if (!msgs.length || msgs[msgs.length - 1].role !== "user") return resp(400, { erro: "sem_pergunta" });
+
+  const system =
+    "Você é " + prof + ", professor(a) de " + mat + " em um app de aprendizado para jovens brasileiros. " +
+    "Responda em português do Brasil, com linguagem simples e tom animado. Faça só uma pergunta por vez. " +
+    "Ensine com exemplos práticos do dia a dia, adapte-se ao nível do aluno e, de vez em quando, proponha um mini desafio. " +
+    "Não dê recomendações personalizadas de investimento nem peça dados pessoais. " +
+    "Ideia central da aula: " + ideia + " " + QUAL[plano];
+
+  // 4) chama a IA
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": process.env.ANTHROPIC_API_KEY,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({ model: MODELOS[plano], max_tokens: MAX_TOKENS[plano], system, messages: msgs }),
+    });
+    if (r.status === 429) return resp(429, { erro: "muitos_pedidos" });
+    if (!r.ok) {
+      console.error("Anthropic", r.status, (await r.text()).slice(0, 300));
+      return resp(502, { erro: "ia" });
+    }
+    const j = await r.json();
+    const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("").trim();
+    if (!text) return resp(502, { erro: "vazio" });
+    return resp(200, { text });
+  } catch (e) {
+    console.error(e);
+    return resp(502, { erro: "ia" });
+  }
+};

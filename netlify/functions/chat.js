@@ -1,10 +1,14 @@
 // Professor de IA do TekAi.
 // Confere se o usuário está logado, descobre o plano dele no banco e chama a IA.
-// A chave da IA fica só no Netlify (variável ANTHROPIC_API_KEY), nunca no app.
+// As chaves ficam só no Netlify (Environment variables), nunca no app.
+//   GEMINI_API_KEY    -> IA grátis do Google (para testar)
+//   ANTHROPIC_API_KEY -> IA paga da Anthropic (se existir, ela tem prioridade)
+//   GEMINI_MODEL      -> opcional: nome do modelo Gemini (padrão abaixo)
 
 const SB_URL = process.env.SB_URL || "https://mvgqsrdwwivlnrprruxf.supabase.co";
 const SB_KEY = process.env.SB_KEY || "sb_publishable_R0HggDLNBXmJFtSGxi5yuw_IufufXqV";
 
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const MODELOS = {
   gratis: "claude-haiku-5-5",
   basica: "claude-sonnet-5-5",
@@ -28,7 +32,8 @@ const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return resp(405, { erro: "metodo" });
-  if (!process.env.ANTHROPIC_API_KEY) return resp(500, { erro: "sem_chave" });
+  const usaAnthropic = !!process.env.ANTHROPIC_API_KEY;
+  if (!usaAnthropic && !process.env.GEMINI_API_KEY) return resp(500, { erro: "sem_chave" });
 
   // 1) quem é o usuário? (token de login do Supabase)
   const h = event.headers || {};
@@ -85,22 +90,48 @@ exports.handler = async (event) => {
 
   // 4) chama a IA
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": process.env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({ model: MODELOS[plano], max_tokens: MAX_TOKENS[plano], system, messages: msgs }),
-    });
+    if (usaAnthropic) {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": process.env.ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({ model: MODELOS[plano], max_tokens: MAX_TOKENS[plano], system, messages: msgs }),
+      });
+      if (r.status === 429) return resp(429, { erro: "muitos_pedidos" });
+      if (!r.ok) {
+        console.error("Anthropic", r.status, (await r.text()).slice(0, 300));
+        return resp(502, { erro: "ia" });
+      }
+      const j = await r.json();
+      const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("").trim();
+      if (!text) return resp(502, { erro: "vazio" });
+      return resp(200, { text });
+    }
+
+    // Gemini (grátis)
+    const r = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(GEMINI_MODEL) + ":generateContent",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 1024 },
+        }),
+      }
+    );
     if (r.status === 429) return resp(429, { erro: "muitos_pedidos" });
     if (!r.ok) {
-      console.error("Anthropic", r.status, (await r.text()).slice(0, 300));
+      console.error("Gemini", r.status, (await r.text()).slice(0, 300));
       return resp(502, { erro: "ia" });
     }
     const j = await r.json();
-    const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("").trim();
+    const parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+    const text = parts.filter((p) => !p.thought && p.text).map((p) => p.text).join("").trim();
     if (!text) return resp(502, { erro: "vazio" });
     return resp(200, { text });
   } catch (e) {

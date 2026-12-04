@@ -55,6 +55,7 @@ exports.handler = async (event) => {
 
   // 2) qual é o plano dele? (lido do banco, não do app, para não dar para burlar)
   let plano = "gratis";
+  let achou = false;
   try {
     const r = await fetch(
       SB_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid) + "&select=plano",
@@ -62,9 +63,14 @@ exports.handler = async (event) => {
     );
     if (r.ok) {
       const a = await r.json();
+      if (a[0]) achou = true;
       if (a[0] && MODELOS[a[0].plano]) plano = a[0].plano;
     }
   } catch (e) {}
+
+  // o app só é liberado para quem tem plano pago
+  if (!achou) return resp(502, { erro: "perfil" });
+  if (plano === "gratis") return resp(402, { erro: "sem_plano" });
 
   // 3) monta a conversa
   let b;

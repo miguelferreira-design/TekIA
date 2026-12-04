@@ -111,19 +111,25 @@ exports.handler = async (event) => {
       return resp(200, { text });
     }
 
-    // Gemini (grátis)
-    const r = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(GEMINI_MODEL) + ":generateContent",
-      {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 1024 },
-        }),
-      }
-    );
+    // Gemini (grátis): tenta rápido (pouco "pensamento"), refaz 1x se der erro passageiro
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(GEMINI_MODEL) + ":generateContent";
+    const chamar = (gc) => fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: gc,
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
+    let r = await chamar({ maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: "low" } });
+    if (r.status === 400) r = await chamar({ maxOutputTokens: 1024 });
+    if (r.status === 429 || r.status >= 500) {
+      console.error("Gemini tentativa 1:", r.status);
+      await new Promise((ok) => setTimeout(ok, 1500));
+      r = await chamar({ maxOutputTokens: 1024 });
+    }
     if (r.status === 429) return resp(429, { erro: "muitos_pedidos" });
     if (!r.ok) {
       console.error("Gemini", r.status, (await r.text()).slice(0, 300));

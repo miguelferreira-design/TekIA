@@ -732,7 +732,10 @@ function aula(i){
   <div class="err" id="ce" role="alert"></div>`;
   const vz=()=>{$("#vz").textContent=S.voz===false?"🔇 Voz":"🔊 Voz"};vz();
   $("#vz").onclick=()=>{S.voz=S.voz===false;save();vz();if(S.voz===false)try{speechSynthesis.cancel()}catch(e){}};
-  const say=t=>{if(S.voz===false||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";speechSynthesis.speak(u)}catch(e){}};
+  const bestVoice=()=>{const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^pt[-_]BR/i.test(v.lang)||/portugu[eê]s.*brasil|portuguese.*brazil/i.test(v.name));if(!vs.length)return null;const sc=v=>{const n=v.name;let p=0;if(/natural|neural|online/i.test(n))p+=100;if(/premium|enhanced|aprimorad/i.test(n))p+=80;if(/google/i.test(n))p+=60;if(/francisca|antonio|thalita|luciana|felipe|fernanda|vit[oó]ria/i.test(n))p+=30;if(!v.localService)p+=5;return p};return vs.sort((a,b)=>sc(b)-sc(a))[0]};
+const clean=t=>String(t).replace(/[*_#`~>]+/g," ").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim();
+const say=t=>{if(S.voz===false||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const v=bestVoice();const parts=clean(t).match(/[^.!?\n]+[.!?]*/g)||[];parts.map(x=>x.trim()).filter(Boolean).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="pt-BR";if(v)u.voice=v;u.rate=1.05;u.pitch=1.05;speechSynthesis.speak(u)})}catch(e){}};
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
   const draw=()=>{const m=$("#msgs");m.innerHTML="";H.forEach(x=>{const d=document.createElement("div");d.className="msg "+x.r;d.textContent=x.t;m.appendChild(d)});window.scrollTo(0,document.body.scrollHeight)};
   const upd=()=>{const r=left();$("#tm").textContent=r>0?"⏱️ Tempo de hoje: "+mmss(r)+" restantes":"Seus "+plan().min+" minutos de hoje acabaram.";$("#tb").style.width=((LIM()-r)*100/LIM())+"%";if(r<=0&&S.plano!=="familia"&&!$("#up2")){$("#ce").innerHTML='<button class="alt sm" id="up2">⚡ Fazer upgrade para estudar mais</button>';$("#up2").onclick=goPlanos}$("#ci").disabled=$("#cs").disabled=r<=0};
   draw();upd();clearInterval(tmr);

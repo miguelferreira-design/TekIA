@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TechAI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
 <title>TechAI — aprenda dinheiro, negócios e IA</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F2937'/%3E%3Cpath d='M32 8C34 24 40 30 56 32C40 34 34 40 32 56C30 40 24 34 8 32C24 30 30 24 32 8Z' fill='%23C3CAD6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
@@ -282,7 +288,7 @@ const L=[
 {e:"💰",t:"Finanças pessoais",p:"Bia",c:0,d:"Organize o que entra e o que sai",b:["Como separar o dinheiro assim que ele entra","A regra 50/30/20 na prática","Como criar o hábito de guardar"],x:"Separe o dinheiro assim que ele entra. Uma ideia popular é 50% para necessidades, 30% para desejos e 20% para guardar. Quem guarda primeiro e gasta depois constrói patrimônio.",q:"Quando você deve separar a parte que vai guardar?",o:["Só no fim do mês, se sobrar","Assim que o dinheiro entra","Nunca, guardar é inútil"],a:1},
 {e:"📈",t:"Economia básica",p:"Lucas",c:0,d:"Inflação, juros e como o mundo se move",b:["O que é inflação e por que seu dinheiro perde valor","Como funcionam os juros","Oferta e demanda no dia a dia"],x:"Inflação é o aumento geral dos preços: com o tempo, a mesma nota compra menos coisas. Entender juros e inflação é o começo de qualquer decisão financeira.",q:"O que a inflação faz com o seu dinheiro parado?",o:["Aumenta o poder de compra","Reduz o poder de compra","Não muda nada"],a:1},
 {e:"🌱",t:"Investimentos para iniciantes",p:"Caio",c:0,d:"Faça o dinheiro trabalhar por você",b:["Reserva de emergência: o primeiro passo","Renda fixa x renda variável","Como fugir de promessas de ganho fácil"],x:"Comece pela reserva de emergência em algo seguro e líquido, depois estude renda fixa e fundos. Nunca invista o que você não pode ficar sem, e desconfie de ganho garantido e rápido.",q:"Qual é o primeiro passo antes de investir em algo arriscado?",o:["Montar uma reserva de emergência","Pedir empréstimo","Seguir uma dica de rede social"],a:0},
-{e:"🤖",t:"Como usar IA no dia a dia",p:"Chimpanzé",c:2,d:"Estude e trabalhe melhor com IA",b:["Como pedir direito: contexto e objetivo","Usar IA para estudar, resumir e criar","Como conferir se a resposta está certa"],x:"IA é ótima para estudar, resumir, escrever e organizar ideias. Seja específico, dê contexto e sempre confira as respostas, porque a IA pode errar com muita confiança.",q:"O que fazer com a resposta de uma IA?",o:["Copiar sem ler","Conferir e usar seu julgamento","Ignorar sempre"],a:1},
+{e:"🤖",t:"Como usar IA no dia a dia",p:"Maurício",c:2,d:"Estude e trabalhe melhor com IA",b:["Como pedir direito: contexto e objetivo","Usar IA para estudar, resumir e criar","Como conferir se a resposta está certa"],x:"IA é ótima para estudar, resumir, escrever e organizar ideias. Seja específico, dê contexto e sempre confira as respostas, porque a IA pode errar com muita confiança.",q:"O que fazer com a resposta de uma IA?",o:["Copiar sem ler","Conferir e usar seu julgamento","Ignorar sempre"],a:1},
 {e:"🏢",t:"Business: como um negócio funciona",p:"Valdecir",c:1,d:"Receita, custo e lucro sem mistério",b:["Receita, custo e lucro","Como um negócio resolve um problema","Por que lucro importa no longo prazo"],x:"Todo negócio resolve um problema de alguém e cobra por isso. Receita é o que entra, custo é o que sai, e lucro é a diferença.",q:"Como se calcula o lucro?",o:["Receita menos custos","Receita mais custos","Só o que sobra na conta"],a:0},
 {e:"🚀",t:"Como começar uma startup",p:"Nina",c:1,d:"Da ideia ao primeiro cliente",b:["Como achar um problema real","O que é um MVP","Testar antes de gastar"],x:"Ache um problema real, converse com quem o tem e crie a versão mais simples da solução (o MVP). Teste, ouça e melhore antes de gastar dinheiro em algo grande.",q:"O que é um MVP?",o:["A versão mais simples para testar a ideia","O produto final perfeito","Um tipo de investimento"],a:0},
 {e:"🤝",t:"Vendas e negociação",p:"Tiago",c:1,d:"Venda ajudando, negocie com respeito",b:["Escutar antes de oferecer","Como lidar com objeções","Fechar um acordo bom para os dois"],x:"Vender é ajudar alguém a resolver um problema. Escute primeiro, entenda a necessidade e só então apresente a solução. Na negociação, busque um acordo bom para os dois lados.",q:"O que fazer primeiro numa venda?",o:["Falar o preço","Escutar a necessidade do cliente","Insistir até ele comprar"],a:1},
@@ -687,6 +693,7 @@ function lobby(){
   <span class="chip">🔥 ${S.streak||1} ${(S.streak||1)>1?"dias seguidos":"dia"}</span><div class="week">${W}</div></div>
   <div class="card mission"><div class="muted">${next<0?"Tudo concluído":"Continue de onde parou"}</div><div class="top" style="margin-top:8px"><div class="ring" style="--p:${mi(nx)*10}"><span>${n.e}</span></div><div><h3>${n.t}</h3><div class="muted">Prof. ${n.p} · ${mi(nx)}/10 min</div></div></div><button class="alt full" id="go">${next<0?"Revisar aula":"Continuar aula"}</button><div class="muted" style="margin-top:8px">Hoje ainda restam ${Math.floor(r/60)} min de conversa.</div></div>
   ${S.plano&&S.plano!=="gratis"?"":`<div class="card up"><h2>⚡ Quer estudar mais?</h2><p class="muted">Seu plano Grátis tem ${plan().min} min por dia e aulas mais simples. Veja os planos com mais tempo e aulas melhores.</p><button class="alt full" id="upg">Ver planos</button></div>`}
+  ${installCard("lobby")}
   <div class="sec"><h2>Metas de hoje</h2><p class="muted">Cumpra as 3 para manter a sequência.</p></div>
   <div class="card">${G.map(g=>`<div class="goal"><div class="gt"><span>${g[1]>=1?"✅":"🎯"} ${g[0]}</span><b>${g[2]}</b></div><div class="pbar"><i style="width:${g[1]*100}%"></i></div></div>`).join("")}</div>
   <div class="sec"><h2>Atalhos</h2></div>
@@ -694,7 +701,7 @@ function lobby(){
   <div class="sec"><h2>Conquistas</h2><p class="muted">${B.filter(b=>b[3]).length} de ${B.length} desbloqueadas.</p></div>
   <div class="badges">${B.map(b=>`<div class="badge ${b[3]?"":"off"}"><span>${b[0]}</span>${b[1]}<small>${b[2]}</small></div>`).join("")}</div>
   <div class="card" style="margin-top:14px"><div class="mrow"><div class="mpipo">${PIPO(64)}</div><div class="bubble"><b>Dica do Atlas</b><div style="margin-top:4px">${DICAS[new Date().getDate()%DICAS.length]}</div></div></div><button class="ghost full" id="rv" type="button">▶ Ver a apresentação do Atlas</button></div>`;
-  bindTour();
+  bindTour();bindInstall();
   const rv=$("#rv");if(rv)rv.onclick=()=>bindTour(true);
   $("#go").onclick=()=>{open=nx;go("aulas")};
   const ug=$("#upg");if(ug)ug.onclick=()=>goPlanos();
@@ -873,10 +880,11 @@ function perfil(){
   <div class="sec" id="planos"><h2>Planos</h2><p class="muted">Seu plano atual: <b>${plan().n}</b> · ${fmt(plan().min)} por dia. Escolha o que combina com você.</p></div>
   ${Object.entries(PLANS).map(([k,p])=>planCard(k,p)).join("")}
   <p class="muted">${VENDAS?"O TechAI está em BETA: os planos já estão à venda. Pague com Pix ou cartão. Use o mesmo e-mail da sua conta no "+NAME+" ("+esc(u.email)+"), senão o plano não é liberado. Depois de pagar, volte e recarregue a página.":"Os planos pagos ainda não estão à venda. Por enquanto, todas as contas começam no Grátis."}</p>
+  ${installCard("perfil")}
   <div class="card"><h2>Configurações</h2><label class="chk"><input type="checkbox" id="vzc" ${S.voz!==false?"checked":""}><span>O professor fala as respostas em voz alta</span></label></div>
   <div class="card"><h2>Seus dados</h2><div class="kv"><span>E-mail</span><span>${esc(u.email)}</span></div><div class="kv"><span>Telefone</span><span>${esc(u.tel)}</span></div><div class="kv"><span>País</span><span>${esc(u.pais)}</span></div><div class="kv"><span>Nascimento</span><span>${esc(u.nasc)}</span></div></div>
   <button class="ghost full" id="rv2" type="button">▶ Ver a apresentação do Atlas</button><button class="ghost full" id="rs">Sair da conta</button>`;
-  $("#vzc").onchange=e=>{S.voz=e.target.checked;save()};
+  $("#vzc").onchange=e=>{S.voz=e.target.checked;save()};bindInstall();
   app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>assinar(b.dataset.p));
   $("#rv2").onclick=()=>bindTour(true);
   $("#rs").onclick=sair;
@@ -919,6 +927,29 @@ function go(t){
   ({lobby,amigos,aulas,pratica,perfil,ranking})[t]();window.scrollTo(0,0);
 }
 tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{open=null;go(b.dataset.t)});
+let deferredInstall=null;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function installCard(w){
+  if(standalone())return "";
+  try{if(w==="lobby"&&localStorage.getItem("inst_off")==="1")return ""}catch(_){}
+  const how=deferredInstall?"":isIOS()?"No iPhone: toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.":"No celular: abra o menu do navegador (⋮) e toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.";
+  return `<div class="card inst" data-w="${w}"><h2>📲 Instale o ${NAME} no celular</h2><p class="muted">Vira um ícone na tela inicial e abre em tela cheia, como um app.</p>${how?`<p class="muted">${how}</p>`:""}${deferredInstall?'<button class="alt full instgo" type="button">Instalar agora</button>':""}${w==="lobby"?'<button class="ghost full instno" type="button" style="margin-top:8px">Agora não</button>':""}</div>`;
+}
+function bindInstall(){
+  app.querySelectorAll(".inst").forEach(c=>{
+    const g=c.querySelector(".instgo"),n=c.querySelector(".instno");
+    if(g)g.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(_){}deferredInstall=null;refreshInstall()};
+    if(n)n.onclick=()=>{try{localStorage.setItem("inst_off","1")}catch(_){}c.remove()};
+  });
+}
+function refreshInstall(){
+  app.querySelectorAll(".inst").forEach(c=>{const d=document.createElement("div");d.innerHTML=installCard(c.dataset.w);const nc=d.firstElementChild;if(nc)c.replaceWith(nc);else c.remove()});
+  bindInstall();
+}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;refreshInstall()});
+addEventListener("appinstalled",()=>{deferredInstall=null;refreshInstall()});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 $("#splash .lg").innerHTML=PIPO(200);$("#splash .nm").textContent=NAME;setTimeout(()=>$("#splash").classList.add("off"),1800);
 boot();
 </script>

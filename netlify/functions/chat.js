@@ -11,7 +11,7 @@ const SB_KEY = process.env.SB_KEY || "sb_publishable_R0HggDLNBXmJFtSGxi5yuw_Iufu
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const MODELOS = {
   gratis: "claude-haiku-5-5",
-  basica: "claude-sonnet-5-5",
+  basica: "claude-haiku-5-5",
   experiente: "claude-sonnet-5-5",
   familia: "claude-sonnet-5-5",
 };

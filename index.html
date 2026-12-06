@@ -321,7 +321,7 @@ const day=()=>new Date().toISOString().slice(0,10);
 const left=()=>{if(S.ud!==day()){S.ud=day();S.us=0;S.mt=0;save()}return Math.max(0,LIM()-(S.us||0))};
 const mmss=r=>Math.floor(r/60)+":"+String(r%60).padStart(2,"0");
 const mi=i=>Math.min(10,Math.floor((S.m[i]||0)/60));
-const stop=()=>{clearInterval(tmr);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+const stop=()=>{clearInterval(tmr);try{if(window.__va){window.__va.pause();window.__va=null}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
 const PROMPT=l=>"Você é "+l.p+", professor(a) de "+l.t+" em um app de aprendizado para jovens brasileiros. Responda em português do Brasil, com linguagem simples e tom animado. Faça só uma pergunta por vez. Ensine com exemplos práticos do dia a dia, adapte-se ao nível do aluno e, de vez em quando, proponha um mini desafio. Não dê recomendações personalizadas de investimento nem peça dados pessoais. Ideia central da aula: "+l.x+" "+QUAL[S.plano||"gratis"][0];
 let tab="lobby",open=null,tmr;
@@ -743,10 +743,14 @@ function aula(i){
   <form id="cf" class="cf"><button type="button" class="ghost" id="mic" aria-label="Falar">🎤</button><input id="ci" placeholder="Escreva ou fale com o professor" autocomplete="off"><button class="alt" type="submit" id="cs">Enviar</button></form>
   <div class="err" id="ce" role="alert"></div>`;
   const vz=()=>{$("#vz").textContent=S.voz===false?"🔇 Voz":"🔊 Voz"};vz();
-  $("#vz").onclick=()=>{S.voz=S.voz===false;save();vz();if(S.voz===false)try{speechSynthesis.cancel()}catch(e){}};
+  $("#vz").onclick=()=>{S.voz=S.voz===false;save();vz();if(S.voz===false){vaStop();try{speechSynthesis.cancel()}catch(e){}}};
   const bestVoice=()=>{const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^pt[-_]BR/i.test(v.lang)||/portugu[eê]s.*brasil|portuguese.*brazil/i.test(v.name));if(!vs.length)return null;const sc=v=>{const n=v.name;let p=0;if(/natural|neural|online/i.test(n))p+=100;if(/premium|enhanced|aprimorad/i.test(n))p+=80;if(/google/i.test(n))p+=60;if(/francisca|antonio|thalita|luciana|felipe|fernanda|vit[oó]ria/i.test(n))p+=30;if(!v.localService)p+=5;return p};return vs.sort((a,b)=>sc(b)-sc(a))[0]};
   const clean=t=>String(t).replace(/[*_#`~>]+/g," ").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim();
-  const say=t=>{if(S.voz===false||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const v=bestVoice();const parts=clean(t).match(/[^.!?\n]+[.!?]*/g)||[];parts.map(x=>x.trim()).filter(Boolean).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="pt-BR";if(v)u.voice=v;u.rate=1.05;u.pitch=1.05;speechSynthesis.speak(u)})}catch(e){}};
+  const vaStop=()=>{try{if(window.__va){window.__va.pause();window.__va=null}}catch(e){}};
+  const say=async t=>{if(S.voz===false||!t)return;vaStop();
+    if(["experiente","familia"].includes(S.plano)&&sb){try{const ses=(await sb.auth.getSession()).data.session;if(ses){const r=await fetch("/.netlify/functions/voz",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token},body:JSON.stringify({prof:l.p,text:clean(t)})});if(r.ok){const j=await r.json();if(j.audio&&S.voz!==false){const a=new Audio("data:audio/mpeg;base64,"+j.audio);window.__va=a;await a.play();return}}}}catch(e){vaStop()}}
+    sayTTS(t)};
+  const sayTTS=t=>{if(S.voz===false||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const v=bestVoice();const parts=clean(t).match(/[^.!?\n]+[.!?]*/g)||[];parts.map(x=>x.trim()).filter(Boolean).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="pt-BR";if(v)u.voice=v;u.rate=1.05;u.pitch=1.05;speechSynthesis.speak(u)})}catch(e){}};
   try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
   const draw=()=>{const m=$("#msgs");m.innerHTML="";H.forEach(x=>{const d=document.createElement("div");d.className="msg "+x.r;d.textContent=x.t;m.appendChild(d)});window.scrollTo(0,document.body.scrollHeight)};
   const upd=()=>{const r=left();$("#tm").textContent=r>0?"⏱️ Tempo de hoje: "+mmss(r)+" restantes":"Seus "+plan().min+" minutos de hoje acabaram.";$("#tb").style.width=((LIM()-r)*100/LIM())+"%";if(r<=0&&S.plano!=="familia"&&!$("#up2")){$("#ce").innerHTML='<button class="alt sm" id="up2">⚡ Fazer upgrade para estudar mais</button>';$("#up2").onclick=goPlanos}$("#ci").disabled=$("#cs").disabled=r<=0};

@@ -662,8 +662,8 @@ const TOUR=[
 ["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 15 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
 ["lobby","Pronto!","É isso! Sua missão do dia já está te esperando. Bora estudar?"]];
 let tourI=0,atlasAu=null;
-const atlasStop=()=>{try{if(atlasAu){atlasAu.pause();atlasAu=null}}catch(e){}};
-const atlasPlay=i=>{atlasStop();if(S.voz===false)return;try{atlasAu=new Audio("/atlas/atlas"+(i+1)+".mp3");const r=atlasAu.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+const atlasStop=()=>{try{if(atlasAu){atlasAu.onerror=null;atlasAu.pause();atlasAu=null}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+const atlasPlay=i=>{atlasStop();if(S.voz===false)return;const fb=()=>{try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(TOUR[i][2]);u.lang="pt-BR";speechSynthesis.speak(u)}catch(e){}};try{const a=new Audio("/atlas/atlas"+(i+1)+".mp3");atlasAu=a;a.onerror=()=>{if(atlasAu===a)fb()};const r=a.play();if(r&&r.catch)r.catch(()=>{if(atlasAu===a)fb()})}catch(e){fb()}};
 function bindTour(force){
   if(force){atlasStop();tourI=0;const p=$("#pov");if(p)p.remove()}else if(S.tour||$("#pov"))return;
   const o=document.createElement("div");o.id="pov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Apresentação do Atlas");

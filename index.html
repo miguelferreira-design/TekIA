@@ -945,7 +945,7 @@ let deferredInstall=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function installCard(w){
-  if(standalone())return "";
+  if(standalone()&&w!=="perfil")return "";
   try{if(w==="lobby"&&localStorage.getItem("inst_off")==="1")return ""}catch(_){}
   const ic='<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px" fill="none" stroke="#59E0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
   const IOS='<b>iPhone (Safari):</b><br>1. Toque no botão <b>Compartilhar</b> '+ic+' (quadrado com uma seta para cima). Ele fica na <b>barra de baixo</b>, no meio da tela.<br>2. Role a lista e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.';
@@ -955,7 +955,7 @@ function installCard(w){
   const ios=isIOS(),sam=/samsungbrowser/i.test(navigator.userAgent);
   const sec=(x,me)=>'<div style="margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid '+(me?'#59E0FF':'rgba(120,160,255,.25)')+';background:'+(me?'rgba(89,224,255,.08)':'transparent')+'">'+(me?'<div style="font-size:.75rem;color:#59E0FF;font-weight:800;margin-bottom:4px">O SEU CELULAR</div>':'')+x+'</div>';
   const how=deferredInstall?"":(inapp?'<b>Você está dentro de outro aplicativo (como o Instagram).</b> Primeiro toque nos <b>3 pontinhos</b> e escolha <b>Abrir no navegador</b> (Safari ou Chrome). Depois siga os passos abaixo.':"")+sec(IOS,ios)+sec(AND,!ios&&!sam)+sec(SAM,sam);
-  return `<div class="card inst" data-w="${w}"><h2>📲 Instale o ${NAME} no celular</h2><p class="muted">Vira um ícone na tela inicial e abre em tela cheia, como um app.</p>${how?`<p class="muted">${how}</p>`:""}${deferredInstall?'<button class="alt full instgo" type="button">Instalar agora</button>':""}${w==="lobby"?'<button class="ghost full instno" type="button" style="margin-top:8px">Agora não</button>':""}</div>`;
+  return `<div class="card inst" data-w="${w}"><h2>📲 ${standalone()?"Como instalar o "+NAME+" em outro celular":"Instale o "+NAME+" no celular"}</h2><p class="muted">Vira um ícone na tela inicial e abre em tela cheia, como um app.</p>${how?`<p class="muted">${how}</p>`:""}${deferredInstall?'<button class="alt full instgo" type="button">Instalar agora</button>':""}${w==="lobby"?'<button class="ghost full instno" type="button" style="margin-top:8px">Agora não</button>':""}</div>`;
 }
 function bindInstall(){
   app.querySelectorAll(".inst").forEach(c=>{

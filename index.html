@@ -661,17 +661,19 @@ const TOUR=[
 ["amigos","Amigos","Cada pessoa tem um ID que começa com TK-. Adicione os amigos pelo ID e compare o progresso."],
 ["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 10 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
 ["lobby","Pronto!","É isso! Sua missão do dia já está te esperando. Bora estudar?"]];
-let tourI=0;
+let tourI=0,atlasAu=null;
+const atlasStop=()=>{try{if(atlasAu){atlasAu.pause();atlasAu=null}}catch(e){}};
+const atlasPlay=i=>{atlasStop();if(S.voz===false)return;try{atlasAu=new Audio("/atlas/atlas"+(i+1)+".mp3");const r=atlasAu.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
 function bindTour(force){
-  if(force){tourI=0;const p=$("#pov");if(p)p.remove()}else if(S.tour||$("#pov"))return;
+  if(force){atlasStop();tourI=0;const p=$("#pov");if(p)p.remove()}else if(S.tour||$("#pov"))return;
   const o=document.createElement("div");o.id="pov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Apresentação do Atlas");
   document.body.appendChild(o);
-  const fin=()=>{S.tour=1;save();o.remove();go("lobby")};
+  const fin=()=>{atlasStop();S.tour=1;save();o.remove();go("lobby")};
   const draw=()=>{
     const st=TOUR[tourI],f=tourI===0?" first":"";
     if(tourI>0&&tab!==st[0])go(st[0]);
     o.innerHTML=`<div class="pb${f}"><div class="ptag">${st[1]}</div><div id="tt"></div><div class="dots">${TOUR.map((_,i)=>`<i class="${i===tourI?"on":""}"></i>`).join("")}</div></div><div class="pbig ${tourI===0?"first":tourI%2?"inl":"inr"}">${PIPO(tourI===0?190:150)}</div><div class="row${f}"><button class="ghost" id="tskip" type="button">Pular</button><button class="alt" id="tnext" type="button">${tourI===TOUR.length-1?"Começar":"Próximo"}</button></div>`;
-    $("#tt").textContent=st[2];
+    $("#tt").textContent=st[2];atlasPlay(tourI);
     $("#tskip").onclick=fin;
     $("#tnext").onclick=()=>{if(tourI>=TOUR.length-1)fin();else{tourI++;draw()}};
   };

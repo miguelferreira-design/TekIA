@@ -2,7 +2,8 @@
 // Confere se o usuário está logado, descobre o plano dele no banco e chama a IA.
 // As chaves ficam só no Netlify (Environment variables), nunca no app.
 //   GEMINI_API_KEY    -> IA grátis do Google (para testar)
-//   ANTHROPIC_API_KEY -> IA paga da Anthropic (se existir, ela tem prioridade)
+//   ANTHROPIC_API_KEY -> IA paga da Anthropic: usada nos planos pagos (Básica, Experiente, Família)
+//   O plano Grátis usa o Gemini (de graça); se não houver Gemini, usa a Anthropic.
 //   GEMINI_MODEL      -> opcional: nome do modelo Gemini (padrão abaixo)
 
 const SB_URL = process.env.SB_URL || "https://mvgqsrdwwivlnrprruxf.supabase.co";
@@ -93,9 +94,11 @@ exports.handler = async (event) => {
     "Não dê recomendações personalizadas de investimento nem peça dados pessoais. " +
     "Ideia central da aula: " + ideia + " " + QUAL[plano];
 
-  // 4) chama a IA
+  // 4) chama a IA: Grátis -> Gemini; pagos -> Anthropic (cada um cai no outro se faltar a chave)
+  const temGemini = !!process.env.GEMINI_API_KEY;
+  const usarAnthropic = usaAnthropic && !(plano === "gratis" && temGemini);
   try {
-    if (usaAnthropic) {
+    if (usarAnthropic) {
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {

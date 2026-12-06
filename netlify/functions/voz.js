@@ -4,11 +4,11 @@
 //   VOZ_HOMEM          -> (opcional) ID da voz masculina. Se faltar, procura a voz "Leonardo"
 //   VOZ_MULHER         -> (opcional) ID da voz feminina. Se faltar, procura a voz "Amanda"
 //   VOZ_MODELO         -> (opcional) padrão: eleven_flash_v2_5 (mais barato e rápido)
-//   VOZ_PLANOS         -> (opcional) planos com voz, separados por vírgula. Padrão: experiente,familia
+//   VOZ_PLANOS         -> (opcional) planos com voz, separados por vírgula. Padrão: todos os planos
 
 const SB_URL = process.env.SB_URL || "https://mvgqsrdwwivlnrprruxf.supabase.co";
 const SB_KEY = process.env.SB_KEY || "sb_publishable_R0HggDLNBXmJFtSGxi5yuw_IufufXqV";
-const PLANOS = (process.env.VOZ_PLANOS || "experiente,familia").split(",").map((s) => s.trim());
+const PLANOS = (process.env.VOZ_PLANOS || "gratis,basica,experiente,familia").split(",").map((s) => s.trim());
 const MULHERES = ["bia", "nina", "dani", "marina"];
 const MODELO = process.env.VOZ_MODELO || "eleven_flash_v2_5";
 const cache = {};

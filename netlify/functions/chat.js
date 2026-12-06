@@ -68,9 +68,8 @@ exports.handler = async (event) => {
     }
   } catch (e) {}
 
-  // o app só é liberado para quem tem plano pago
+  // plano Grátis liberado (respostas curtas)
   if (!achou) return resp(502, { erro: "perfil" });
-  if (plano === "gratis") return resp(402, { erro: "sem_plano" });
 
   // 3) monta a conversa
   let b;

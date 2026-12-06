@@ -269,7 +269,7 @@ const PIPO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120" role="img" 
 </g><circle cx="14" cy="50" r="1.6" fill="#7FB4FF" class="opx"/><circle cx="106" cy="22" r="1.3" fill="#7FB4FF" class="opx o2"/><circle cx="112" cy="62" r="1.8" fill="#7FB4FF" class="opx o3"/><circle cx="8" cy="78" r="1.2" fill="#7FB4FF" class="opx o2"/>
 </svg>`;
 const PLANS={
- gratis:{n:"Grátis",pr:"",min:10,q:"Aulas mais simples e resumidas"},
+ gratis:{n:"Grátis",pr:"",min:15,q:"Aulas mais simples e resumidas"},
  basica:{n:"Básica",pr:"29,90",min:25,q:"Aulas completas, com exemplos"},
  experiente:{n:"Experiente",pr:"49,90",min:40,q:"Aulas com informações avançadas e dados reais"},
  familia:{n:"Família",pr:"79,00",min:90,q:"Tudo liberado: a melhor aula possível"}
@@ -659,7 +659,7 @@ const TOUR=[
 ["aulas","Conversa","Dentro da aula você conversa com o professor por texto ou por voz. Cada mensagem vale XP."],
 ["pratica","Prática","Aqui você testa o que aprendeu com ferramentas, como orçamento do mês e juros compostos. Cada uma dá XP."],
 ["amigos","Amigos","Cada pessoa tem um ID que começa com TK-. Adicione os amigos pelo ID e compare o progresso."],
-["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 10 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
+["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 15 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
 ["lobby","Pronto!","É isso! Sua missão do dia já está te esperando. Bora estudar?"]];
 let tourI=0,atlasAu=null;
 const atlasStop=()=>{try{if(atlasAu){atlasAu.pause();atlasAu=null}}catch(e){}};
@@ -871,7 +871,7 @@ const VENDAS=true; // vira true quando a Kiwify estiver liberada e o webhook lig
 const KW={basica:"https://pay.kiwify.com.br/R3lBpkd",experiente:"https://pay.kiwify.com.br/cuqKSna",familia:"https://pay.kiwify.com.br/kRVG5qz"};
 const assinar=k=>{const u=S&&S.u||{};const q=new URLSearchParams();if(u.email)q.set("email",u.email);if(u.nome)q.set("name",u.nome);window.open(KW[k]+"?"+q.toString(),"_blank","noopener")};
 
-const PAYWALL=true; // o app só abre para quem tem plano pago
+const PAYWALL=false; // Grátis liberado: 15 min por dia
 function paywall(){
   const P=["basica","experiente","familia"];
   tela(`<div style="text-align:center;margin:6px 0 10px">${PIPO(120)}</div><h1>Falta só escolher seu plano</h1><p class="muted">O ${NAME} é liberado depois da compra. Escolha um plano, pague com Pix ou cartão e volte aqui. Use o mesmo e-mail desta conta (<b>${esc(S.u.email||"")}</b>), senão o plano não é liberado.</p>`+P.map(k=>planCard(k,PLANS[k])).join("")+`<button class="full" id="pja">Já paguei, atualizar</button><button class="ghost full" id="psair" style="margin-top:8px">Sair</button>`);

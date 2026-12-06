@@ -661,12 +661,16 @@ const TOUR=[
 ["amigos","Amigos","Cada pessoa tem um ID que começa com TK-. Adicione os amigos pelo ID e compare o progresso."],
 ["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 15 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
 ["lobby","Pronto!","É isso! Sua missão do dia já está te esperando. Bora estudar?"]];
-let tourI=0,atlasAu=null;
-const atlasStop=()=>{try{if(atlasAu){atlasAu.onerror=null;atlasAu.pause();atlasAu=null}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
-const atlasPlay=i=>{atlasStop();if(S.voz===false)return;const fb=()=>{try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(TOUR[i][2]);u.lang="pt-BR";speechSynthesis.speak(u)}catch(e){}};try{const a=new Audio("/atlas/atlas"+(i+1)+".mp3");atlasAu=a;a.onerror=()=>{if(atlasAu===a)fb()};const r=a.play();if(r&&r.catch)r.catch(()=>{if(atlasAu===a)fb()})}catch(e){fb()}};
+let tourI=0,atlasEl=null,atlasTok=0;const atlasURL={},atlasBusy={};
+const atlasPre=i=>{if(i<0||i>=TOUR.length||atlasBusy[i])return atlasBusy[i];return atlasBusy[i]=fetch("/atlas/atlas"+(i+1)+".mp3").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>(atlasURL[i]=URL.createObjectURL(b))).catch(()=>{atlasBusy[i]=null;return null})};
+const atlasStop=()=>{atlasTok++;try{if(atlasEl){atlasEl.onerror=null;atlasEl.pause()}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+const atlasPlay=i=>{atlasStop();if(S.voz===false)return;const my=atlasTok;const fb=()=>{if(my!==atlasTok)return;try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(TOUR[i][2]);u.lang="pt-BR";speechSynthesis.speak(u)}catch(e){}};
+  const go=u=>{if(my!==atlasTok)return;if(!u){fb();return}try{if(!atlasEl){atlasEl=new Audio();atlasEl.preload="auto"}const el=atlasEl;el.onerror=()=>fb();el.src=u;const r=el.play();if(r&&r.catch)r.catch(()=>fb())}catch(e){fb()}};
+  if(atlasURL[i])go(atlasURL[i]);else Promise.resolve(atlasPre(i)).then(go);
+  atlasPre(i+1)};
 function bindTour(force){
   if(force){atlasStop();tourI=0;const p=$("#pov");if(p)p.remove()}else if(S.tour||$("#pov"))return;
-  const o=document.createElement("div");o.id="pov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Apresentação do Atlas");
+  TOUR.forEach((_,k)=>atlasPre(k));const o=document.createElement("div");o.id="pov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Apresentação do Atlas");
   document.body.appendChild(o);
   const fin=()=>{atlasStop();S.tour=1;save();o.remove();go("lobby")};
   const draw=()=>{
@@ -945,9 +949,8 @@ function installCard(w){
   const SAM='<b>Samsung (Samsung Internet):</b><br>1. Toque nas <b>3 linhas ≡</b>, no canto de baixo.<br>2. Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>.<br>3. Toque em <b>Adicionar</b>.';
   const inapp=/instagram|fban|fbav|fb_iab|line\//i.test(navigator.userAgent);
   const ios=isIOS(),sam=/samsungbrowser/i.test(navigator.userAgent);
-  const main=ios?IOS:sam?SAM:AND;
-  const outros=(ios?[AND,SAM]:sam?[AND,IOS]:[SAM,IOS]).map(x=>'<p class="muted" style="margin:8px 0 0">'+x+'</p>').join("");
-  const how=deferredInstall?"":(inapp?'<b>Você está dentro de outro aplicativo (como o Instagram).</b> Primeiro toque nos <b>3 pontinhos</b> e escolha <b>Abrir no navegador</b> (Safari ou Chrome). Depois siga os passos abaixo.<br><br>':"")+main+'<details style="margin-top:10px"><summary style="cursor:pointer;color:#59E0FF">Tenho outro celular</summary>'+outros+'</details>';
+  const sec=(x,me)=>'<div style="margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid '+(me?'#59E0FF':'rgba(120,160,255,.25)')+';background:'+(me?'rgba(89,224,255,.08)':'transparent')+'">'+(me?'<div style="font-size:.75rem;color:#59E0FF;font-weight:800;margin-bottom:4px">O SEU CELULAR</div>':'')+x+'</div>';
+  const how=deferredInstall?"":(inapp?'<b>Você está dentro de outro aplicativo (como o Instagram).</b> Primeiro toque nos <b>3 pontinhos</b> e escolha <b>Abrir no navegador</b> (Safari ou Chrome). Depois siga os passos abaixo.':"")+sec(IOS,ios)+sec(AND,!ios&&!sam)+sec(SAM,sam);
   return `<div class="card inst" data-w="${w}"><h2>📲 Instale o ${NAME} no celular</h2><p class="muted">Vira um ícone na tela inicial e abre em tela cheia, como um app.</p>${how?`<p class="muted">${how}</p>`:""}${deferredInstall?'<button class="alt full instgo" type="button">Instalar agora</button>':""}${w==="lobby"?'<button class="ghost full instno" type="button" style="margin-top:8px">Agora não</button>':""}</div>`;
 }
 function bindInstall(){

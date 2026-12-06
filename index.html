@@ -659,7 +659,7 @@ const TOUR=[
 ["aulas","Conversa","Dentro da aula você conversa com o professor por texto ou por voz. Cada mensagem vale XP."],
 ["pratica","Prática","Aqui você testa o que aprendeu com ferramentas, como orçamento do mês e juros compostos. Cada uma dá XP."],
 ["amigos","Amigos","Cada pessoa tem um ID que começa com TK-. Adicione os amigos pelo ID e compare o progresso."],
-["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 15 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores."],
+["perfil","Perfil","No Perfil ficam seus dados e os planos. O Grátis tem 15 minutos de conversa por dia. Os pagos têm mais tempo e aulas melhores.",1],
 ["lobby","Pronto!","É isso! Sua missão do dia já está te esperando. Bora estudar?"]];
 let tourI=0,atlasEl=null,atlasTok=0,atlasUnl=0;const atlasURL={},atlasBusy={},SILENT="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 const atlasEnsure=()=>{if(!atlasEl){atlasEl=new Audio();atlasEl.preload="auto";atlasEl.setAttribute("playsinline","")}return atlasEl};
@@ -668,7 +668,7 @@ const atlasUnlock=()=>{if(atlasUnl)return;atlasUnl=1;try{const el=atlasEnsure();
 const atlasPre=i=>{if(i<0||i>=TOUR.length||atlasBusy[i])return atlasBusy[i];return atlasBusy[i]=fetch("/atlas/atlas"+(i+1)+".mp3").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>(atlasURL[i]=URL.createObjectURL(b))).catch(()=>{atlasBusy[i]=null;return null})};
 const atlasStop=()=>{atlasTok++;try{if(atlasEl){atlasEl.onerror=null;atlasEl.pause()}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
 const atlasPlay=i=>{atlasStop();if(S.voz===false)return;const my=atlasTok;const fb=()=>{if(my!==atlasTok)return;try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(TOUR[i][2]);u.lang="pt-BR";speechSynthesis.speak(u)}catch(e){}};
-  const go=u=>{if(my!==atlasTok)return;if(!u){fb();return}try{const el=atlasEnsure();atlasUnl=1;el.onerror=()=>fb();el.muted=false;el.src=u;const r=el.play();if(r&&r.catch)r.catch(()=>fb())}catch(e){fb()}};
+  const go=u=>{if(my!==atlasTok)return;if(!u||TOUR[i][3]){fb();return}try{const el=atlasEnsure();atlasUnl=1;el.onerror=()=>fb();el.muted=false;el.src=u;const r=el.play();if(r&&r.catch)r.catch(()=>fb())}catch(e){fb()}};
   if(atlasURL[i])go(atlasURL[i]);else Promise.resolve(atlasPre(i)).then(go);
   atlasPre(i+1)};
 function bindTour(force){

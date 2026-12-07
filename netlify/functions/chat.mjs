@@ -72,6 +72,23 @@ const handler = async (event) => {
   // plano Grátis liberado (respostas curtas)
   if (!achou) return resp(502, { erro: "perfil" });
 
+  // 2b) tempo do dia, contado no servidor (não dá para burlar pelo app)
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/usar_tempo", {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: "{}",
+    });
+    if (r.ok) {
+      const u = await r.json();
+      if (u && u.ok === false && u.erro !== "sem_login") return resp(403, { erro: "tempo_acabou" });
+    } else {
+      console.error("usar_tempo", r.status);
+    }
+  } catch (e) {
+    console.error("usar_tempo", e && e.message);
+  }
+
   // 3) monta a conversa
   let b;
   try { b = JSON.parse(event.body || "{}"); } catch (e) { return resp(400, { erro: "corpo" }); }

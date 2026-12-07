@@ -18,10 +18,10 @@ const MODELOS = {
 };
 const MAX_TOKENS = { gratis: 400, basica: 400, experiente: 600, familia: 800 };
 const QUAL = {
-  gratis: "Plano Grátis: respostas curtas e simples (até 4 frases), mas sempre completas e coerentes. Pode fazer perguntas de teste. Se o aluno pedir algo bem avançado, diga que o aprofundamento completo está nos planos pagos.",
-  basica: "Plano Básica: responda de forma clara e completa, em até 4 frases, com um exemplo prático.",
-  experiente: "Plano Experiente: aprofunde em até 6 frases, com informações precisas, números e exemplos reais, conectando com decisões práticas.",
-  familia: "Plano Família: dê a melhor aula possível, em até 8 frases, com explicação profunda, exemplos reais, analogias, um mini plano de estudo e desafios progressivos, adaptando-se ao aluno.",
+  gratis: "Plano Grátis: respostas simples e diretas, do tamanho que a pergunta pede, sempre completas e coerentes. Pode fazer perguntas de teste. Se o aluno pedir algo bem avançado, diga que o aprofundamento completo está nos planos pagos.",
+  basica: "Plano Básica: responda de forma clara e completa, do tamanho que a pergunta pede, com um exemplo prático quando ajudar.",
+  experiente: "Plano Experiente: aprofunde quando a pergunta pedir, com informações precisas, números e exemplos reais, conectando com decisões práticas.",
+  familia: "Plano Família: dê a melhor aula possível: explicação profunda quando a pergunta pedir, exemplos reais, analogias e desafios, adaptando-se ao aluno. Pergunta simples recebe resposta direta.",
 };
 
 const resp = (status, obj) => ({
@@ -113,6 +113,7 @@ const handler = async (event) => {
     "Você é " + prof + ", professor(a) de " + mat + " em um app de aprendizado para jovens brasileiros. " +
     "Ideia central da aula: " + ideia + "\n\n" +
     "Como conversar:\n" +
+    "- O tamanho da resposta é o que a pergunta pede: pergunta simples, resposta direta; pergunta difícil, explicação completa. Vá direto ao ponto, sem enrolação, e garanta que a resposta faz sentido e é útil. Separe ideias diferentes com uma linha em branco. Não use markdown (asteriscos, títulos).\n" +
     "- Responda em português do Brasil, com linguagem simples e tom animado, mas sempre com sentido.\n" +
     "- Só elogie (\"boa\", \"acertou\", \"pegou o jeito\") quando o aluno tiver realmente respondido algo certo. Pedidos, comandos e dúvidas não são respostas para elogiar.\n" +
     "- Se o aluno disser que não sabe, explique o básico com um exemplo do dia a dia, sem julgar.\n" +
@@ -125,6 +126,7 @@ const handler = async (event) => {
   // 4) chama a IA: Grátis -> Gemini; pagos -> Anthropic (cada um cai no outro se faltar a chave)
   const temGemini = !!process.env.GEMINI_API_KEY;
   const usarAnthropic = usaAnthropic && !(plano === "gratis" && temGemini);
+  const querStream = !!(b && b.stream);
   try {
     if (usarAnthropic) {
       const r = await fetch((process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages", {
@@ -134,12 +136,44 @@ const handler = async (event) => {
           "x-api-key": process.env.ANTHROPIC_API_KEY,
           "anthropic-version": "2023-06-01",
         },
-        body: JSON.stringify({ model: MODELOS[plano], max_tokens: MAX_TOKENS[plano], system, messages: msgs }),
+        body: JSON.stringify({ model: MODELOS[plano], max_tokens: MAX_TOKENS[plano], system, messages: msgs, ...(querStream ? { stream: true } : {}) }),
       });
       if (r.status === 429) return resp(429, { erro: "muitos_pedidos" });
       if (!r.ok) {
         console.error("Anthropic", r.status, (await r.text()).slice(0, 300));
         return resp(502, { erro: "ia" });
+      }
+      if (querStream && r.body) {
+        // manda o texto aos poucos, enquanto a IA escreve (resposta aparece mais rápido)
+        const reader = r.body.getReader();
+        const dec = new TextDecoder();
+        const enc = new TextEncoder();
+        const stream = new ReadableStream({
+          async start(ctrl) {
+            let buf = "";
+            try {
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buf += dec.decode(value, { stream: true });
+                let k;
+                while ((k = buf.indexOf("\n")) >= 0) {
+                  const line = buf.slice(0, k).trim();
+                  buf = buf.slice(k + 1);
+                  if (!line.startsWith("data:")) continue;
+                  try {
+                    const ev = JSON.parse(line.slice(5));
+                    if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") ctrl.enqueue(enc.encode(ev.delta.text));
+                  } catch (e) {}
+                }
+              }
+            } catch (e) {
+              console.error("stream", e && e.message);
+            }
+            ctrl.close();
+          },
+        });
+        return { stream };
       }
       const j = await r.json();
       const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("").trim();
@@ -190,5 +224,6 @@ export default async (req) => {
     body: req.method === "GET" || req.method === "HEAD" ? "" : await req.text(),
   };
   const r = await handler(event);
+  if (r && r.stream) return new Response(r.stream, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-cache" } });
   return new Response(r.body, { status: r.statusCode, headers: r.headers });
 };

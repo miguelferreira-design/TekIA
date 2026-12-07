@@ -16,12 +16,12 @@ const MODELOS = {
   experiente: "claude-sonnet-5-5",
   familia: "claude-sonnet-5-5",
 };
-const MAX_TOKENS = { gratis: 200, basica: 400, experiente: 600, familia: 800 };
+const MAX_TOKENS = { gratis: 400, basica: 400, experiente: 600, familia: 800 };
 const QUAL = {
-  gratis: "Qualidade do plano grátis: responda de forma bem curta e simples, em até 2 frases, sem aprofundar e sem desafios. Se o aluno quiser mais detalhes, diga que o aprofundamento está nos planos pagos.",
-  basica: "Responda de forma clara e completa, em até 4 frases, com um exemplo prático.",
-  experiente: "Aprofunde: em até 6 frases, traga informações precisas, números e exemplos reais e conecte com decisões práticas.",
-  familia: "Dê a melhor aula possível: em até 8 frases, com explicação profunda, exemplos reais, analogias, um mini plano de estudo e desafios progressivos, adaptando-se ao aluno.",
+  gratis: "Plano Grátis: respostas curtas e simples (até 4 frases), mas sempre completas e coerentes. Pode fazer perguntas de teste. Se o aluno pedir algo bem avançado, diga que o aprofundamento completo está nos planos pagos.",
+  basica: "Plano Básica: responda de forma clara e completa, em até 4 frases, com um exemplo prático.",
+  experiente: "Plano Experiente: aprofunde em até 6 frases, com informações precisas, números e exemplos reais, conectando com decisões práticas.",
+  familia: "Plano Família: dê a melhor aula possível, em até 8 frases, com explicação profunda, exemplos reais, analogias, um mini plano de estudo e desafios progressivos, adaptando-se ao aluno.",
 };
 
 const resp = (status, obj) => ({
@@ -31,7 +31,7 @@ const resp = (status, obj) => ({
 });
 const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
 
-exports.handler = async (event) => {
+const handler = async (event) => {
   if (event.httpMethod !== "POST") return resp(405, { erro: "metodo" });
   const usaAnthropic = !!process.env.ANTHROPIC_API_KEY;
   if (!usaAnthropic && !process.env.GEMINI_API_KEY) return resp(500, { erro: "sem_chave" });
@@ -88,18 +88,29 @@ exports.handler = async (event) => {
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") return resp(400, { erro: "sem_pergunta" });
 
   const system =
+    "Antes de responder, leia a última mensagem do aluno e responda EXATAMENTE ao que ele pediu. " +
+    "Se ele pedir para ser testado (ex.: \"me testa\", \"me faz uma pergunta\", \"quero um desafio\"), faça UMA pergunta clara sobre a matéria da aula (pode ser múltipla escolha A, B, C) e espere a resposta, sem elogiar antes. " +
+    "Quando o aluno responder a uma pergunta sua, diga se acertou ou errou, explique o porquê em 1 ou 2 frases e só depois siga. " +
+    "Nunca diga que o aluno acertou se ele não respondeu nada. " +
+    "Se a mensagem for confusa, pergunte o que ele quis dizer.\n\n" +
     "Você é " + prof + ", professor(a) de " + mat + " em um app de aprendizado para jovens brasileiros. " +
-    "Responda em português do Brasil, com linguagem simples e tom animado. Faça só uma pergunta por vez. " +
-    "Ensine com exemplos práticos do dia a dia, adapte-se ao nível do aluno e, de vez em quando, proponha um mini desafio. " +
-    "Não dê recomendações personalizadas de investimento nem peça dados pessoais. " +
-    "Ideia central da aula: " + ideia + " " + QUAL[plano];
+    "Ideia central da aula: " + ideia + "\n\n" +
+    "Como conversar:\n" +
+    "- Responda em português do Brasil, com linguagem simples e tom animado, mas sempre com sentido.\n" +
+    "- Só elogie (\"boa\", \"acertou\", \"pegou o jeito\") quando o aluno tiver realmente respondido algo certo. Pedidos, comandos e dúvidas não são respostas para elogiar.\n" +
+    "- Se o aluno disser que não sabe, explique o básico com um exemplo do dia a dia, sem julgar.\n" +
+    "- Ensine com exemplos práticos do dia a dia e adapte-se ao nível do aluno.\n" +
+    "- Faça no máximo uma pergunta por mensagem.\n" +
+    "- Se o assunto fugir da aula, responda em uma frase e traga a conversa de volta para " + mat + ".\n" +
+    "- Não dê recomendações personalizadas de investimento nem peça dados pessoais.\n\n" +
+    QUAL[plano];
 
   // 4) chama a IA: Grátis -> Gemini; pagos -> Anthropic (cada um cai no outro se faltar a chave)
   const temGemini = !!process.env.GEMINI_API_KEY;
   const usarAnthropic = usaAnthropic && !(plano === "gratis" && temGemini);
   try {
     if (usarAnthropic) {
-      const r = await fetch("https://api.anthropic.com/v1/messages", {
+      const r = await fetch((process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages", {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -120,7 +131,7 @@ exports.handler = async (event) => {
     }
 
     // Gemini (grátis): tenta rápido (pouco "pensamento"), refaz 1x se der erro passageiro
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(GEMINI_MODEL) + ":generateContent";
+    const url = (process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/+$/, "") + "/v1beta/models/" + encodeURIComponent(GEMINI_MODEL) + ":generateContent";
     const chamar = (gc) => fetch(url, {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
@@ -152,4 +163,15 @@ exports.handler = async (event) => {
     console.error(e);
     return resp(502, { erro: "ia" });
   }
+};
+
+// Formato moderno de função do Netlify (v2): recebe um Request e devolve um Response.
+export default async (req) => {
+  const event = {
+    httpMethod: req.method,
+    headers: Object.fromEntries(req.headers),
+    body: req.method === "GET" || req.method === "HEAD" ? "" : await req.text(),
+  };
+  const r = await handler(event);
+  return new Response(r.body, { status: r.statusCode, headers: r.headers });
 };

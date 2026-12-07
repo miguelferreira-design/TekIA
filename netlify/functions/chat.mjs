@@ -42,6 +42,11 @@ const handler = async (event) => {
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!token) return resp(401, { erro: "sem_login" });
 
+  // consultas ao banco em paralelo (resposta começa mais rápido)
+  const hdr = { apikey: SB_KEY, Authorization: "Bearer " + token };
+  const perfilP = fetch(SB_URL + "/rest/v1/profiles?select=plano", { headers: hdr }).catch(() => null);
+  const tempoP = fetch(SB_URL + "/rest/v1/rpc/usar_tempo", { method: "POST", headers: { ...hdr, "Content-Type": "application/json" }, body: "{}" }).catch(() => null);
+
   let uid;
   try {
     const r = await fetch(SB_URL + "/auth/v1/user", {
@@ -58,11 +63,8 @@ const handler = async (event) => {
   let plano = "gratis";
   let achou = false;
   try {
-    const r = await fetch(
-      SB_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid) + "&select=plano",
-      { headers: { apikey: SB_KEY, Authorization: "Bearer " + token } }
-    );
-    if (r.ok) {
+    const r = await perfilP;
+    if (r && r.ok) {
       const a = await r.json();
       if (a[0]) achou = true;
       if (a[0] && MODELOS[a[0].plano]) plano = a[0].plano;
@@ -74,16 +76,12 @@ const handler = async (event) => {
 
   // 2b) tempo do dia, contado no servidor (não dá para burlar pelo app)
   try {
-    const r = await fetch(SB_URL + "/rest/v1/rpc/usar_tempo", {
-      method: "POST",
-      headers: { apikey: SB_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
-      body: "{}",
-    });
-    if (r.ok) {
+    const r = await tempoP;
+    if (r && r.ok) {
       const u = await r.json();
       if (u && u.ok === false && u.erro !== "sem_login") return resp(403, { erro: "tempo_acabou" });
     } else {
-      console.error("usar_tempo", r.status);
+      console.error("usar_tempo", r && r.status);
     }
   } catch (e) {
     console.error("usar_tempo", e && e.message);

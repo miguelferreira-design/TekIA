@@ -771,16 +771,17 @@ function aula(i){
       const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
       if(!SR){mic.onclick=()=>{$("#ce").textContent="O microfone não funciona aqui. Toque no campo de texto e use o microfone do teclado do celular."};return}
       const rec=new SR();rec.lang="pt-BR";rec.interimResults=true;
-      rec.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;$("#ci").value=t};
-      rec.onend=()=>{on=false;mic.textContent="🎤";if($("#ci")&&$("#ci").value.trim())$("#cf").requestSubmit()};
+      rec.onresult=e=>{if(!on||!$("#ci"))return;let t="";for(const x of e.results)t+=x[0].transcript;base=t;$("#ci").value=t};
+      rec.onend=()=>{on=false;mic.textContent="🎤";const t=base.trim();base="";if(t&&$("#ci")){$("#ci").value=t;$("#cf").requestSubmit()}};
       rec.onerror=()=>{on=false;mic.textContent="🎤";$("#ce").textContent="Não consegui ouvir. Toque no microfone de novo ou use o microfone do teclado."};
-      mic.onclick=()=>{if(on){rec.stop();return}try{$("#ce").textContent="";rec.start();on=true;mic.textContent="⏹️"}catch(x){}};
+      mic.onclick=()=>{if(on){rec.stop();return}try{base="";$("#ci").value="";$("#ce").textContent="";rec.start();on=true;mic.textContent="⏹️"}catch(x){}};
       return;
     }
-    d.onPartial(({text})=>{$("#ci").value=(base+" "+text).trim()});
-    d.onFinal(({text})=>{base=(base+" "+text).trim();$("#ci").value=base});
-    d.onState(({state})=>{on=state==="listening";mic.textContent=on?"⏹️":"🎤";if(!on&&$("#ci")&&$("#ci").value.trim()){base="";$("#cf").requestSubmit()}});
-    mic.onclick=()=>{on?d.stop():d.start().catch(()=>{})};
+    let cur="";
+    d.onPartial(({text})=>{if(!on||!$("#ci"))return;cur=(base+" "+text).trim();$("#ci").value=cur});
+    d.onFinal(({text})=>{if(!on||!$("#ci"))return;base=(base+" "+text).trim();cur=base;$("#ci").value=base});
+    d.onState(({state})=>{const was=on;on=state==="listening";mic.textContent=on?"⏹️":"🎤";if(was&&!on){const t=cur.trim();base="";cur="";if(t&&$("#ci")){$("#ci").value=t;$("#cf").requestSubmit()}}});
+    mic.onclick=()=>{if(on){d.stop();return}base="";cur="";if($("#ci"))$("#ci").value="";d.start().catch(()=>{})};
   })();
   $("#cf").onsubmit=async e=>{
     e.preventDefault();const v=$("#ci").value.trim();if(!v||busy||left()<=0)return;

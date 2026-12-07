@@ -819,9 +819,10 @@ function aula(i){
         txt=r.text;
       }else{
         const ses=sb&&(await sb.auth.getSession()).data.session;if(!ses)throw{code:"auth"};
-        const res=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token},body:JSON.stringify({prof:l.p,mat:l.t,ideia:l.x,hist:H.slice(0,-1).filter(x=>x.r!=="s").slice(-12).map(x=>({r:x.r,t:x.t}))})});
+        const res=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token},body:JSON.stringify({stream:true,prof:l.p,mat:l.t,ideia:l.x,hist:H.slice(0,-1).filter(x=>x.r!=="s").slice(-12).map(x=>({r:x.r,t:x.t}))})});
         if(res.status===404)throw{code:"none"};if(res.status===403)throw{code:"tempo"};if(res.status===429)throw{code:"rate_limited"};if(!res.ok)throw{code:"err"};
-        txt=(await res.json()).text;
+        const ct=res.headers.get("content-type")||"";
+        if(ct.includes("text/plain")&&res.body){const rd=res.body.getReader(),dc=new TextDecoder();txt="";while(true){const {done,value}=await rd.read();if(done)break;txt+=dc.decode(value,{stream:true});if(txt.trim()){H[H.length-1].t=txt;draw()}}txt=txt.trim();if(!txt)throw{code:"err"}}else{txt=(await res.json()).text}
       }
       H[H.length-1].t=txt;say(txt);
     }catch(x){

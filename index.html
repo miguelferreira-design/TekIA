@@ -216,6 +216,29 @@ input:focus,select:focus{border-color:#4F86FF;box-shadow:0 0 0 3px rgba(79,134,2
 .pdb{width:100%;margin-top:6px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(79,134,255,.55),rgba(79,134,255,.08));border:1px solid rgba(120,160,255,.35)}
 .p1 .pdb{height:84px}.p2 .pdb{height:58px}.p3 .pdb{height:40px}
 .pd.me .rav{box-shadow:0 0 0 2px #59E0FF,0 0 18px rgba(89,224,255,.7)}
+
+/* chat estilo conversa (cx) */
+.cx-head{display:flex;align-items:center;gap:12px;padding:6px 2px 14px;border-bottom:1px solid rgba(120,140,190,.18)}
+.cx-ic{width:42px;height:42px;min-width:42px;padding:0;margin:0;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(120,140,190,.25);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:none;font-weight:700}
+.cx-av{width:50px;height:50px;flex:none;border-radius:50%;background:linear-gradient(160deg,#2A4BC8,#14205F);display:grid;place-items:center;font-weight:800;font-size:21px;color:#fff}
+.cx-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cx-who b{font-size:17px;color:#fff}.cx-who span{font-size:13px;color:#9aa3b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-time{display:flex;align-items:center;gap:10px;font-size:12px;color:#9aa3b5;margin:10px 2px 4px}.cx-time span{white-space:nowrap}
+.cx-bar{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.cx-bar i{display:block;height:100%;background:#59E0FF;border-radius:4px;transition:width .4s}
+.cx-msgs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cx-msgs .msg{max-width:82%;margin:0;padding:11px 15px;border-radius:20px;font-size:15px;line-height:1.45;white-space:pre-wrap;box-shadow:none;font-weight:500}
+.cx-msgs .msg.a{align-self:flex-start;background:#1c1f28;border:0;border-bottom-left-radius:6px;color:#eef1f6}
+.cx-msgs .msg.u{align-self:flex-end;background:#4F86FF;color:#fff;border:0;border-bottom-right-radius:6px;margin-left:0}
+.cx-msgs .msg.s{align-self:center;max-width:90%;border-radius:14px;font-size:13px}
+.cx-msgs .msg b{font-weight:800}
+.cx-msgs .cx-typing{display:flex;gap:6px;padding:15px 18px}.cx-typing i{width:8px;height:8px;border-radius:50%;background:#8a93a6;animation:cxb 1s infinite}.cx-typing i:nth-child(2){animation-delay:.15s}.cx-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cxb{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.cx-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px 0 10px;padding:0}.cx-chips::-webkit-scrollbar{display:none}
+.cx-chips .cx-chip{flex:none;padding:8px 14px;margin:0;font-size:13px;font-weight:600;border-radius:999px;background:rgba(79,134,255,.12);border:1px solid rgba(120,160,255,.3);color:#cfe0ff;box-shadow:none;white-space:nowrap}
+.cx-form{display:flex;align-items:center;gap:6px;background:#1a1c23;border:1px solid rgba(120,140,190,.22);border-radius:999px;padding:5px 5px 5px 6px;margin:0}
+.cx-form input{flex:1;min-width:0;width:auto;background:transparent;border:0;outline:0;color:#fff;font-size:15px;padding:8px 4px;margin:0;box-shadow:none}
+.cx-form .cx-mic{width:38px;height:38px;min-width:38px;padding:0;margin:0;border-radius:50%;background:transparent;border:0;box-shadow:none;font-size:17px}
+.cx-form .cx-send{width:44px;height:44px;min-width:44px;padding:0;margin:0;border-radius:50%;background:#4F86FF;border:0;display:grid;place-items:center;box-shadow:0 4px 14px rgba(79,134,255,.45)}
+.cx-send svg{width:18px;height:18px;fill:#fff;margin-left:2px}.cx-form .cx-send:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -742,14 +765,13 @@ function intro(i){
 function aula(i){
   const l=L[i],H=S.chats[i]=S.chats[i]||[];let busy=false;
   if(!H.length)H.push({r:"a",t:"Oi! Eu sou "+l.p+" e vou te ajudar com "+l.t.toLowerCase()+". Pra começar: o que você já sabe sobre esse assunto?"});
-  app.innerHTML=`<button class="ghost sm" id="back">‹ Voltar</button>
-  <div class="card"><div class="top"><div class="ring" style="--p:${mi(i)*10}"><span>${l.e}</span></div><div><h3>Prof. ${l.p}</h3><div class="muted">${l.t}</div></div><button class="ghost sm lv" id="vz" style="margin:0 0 0 auto" aria-label="Voz do professor"></button></div>
-  <div class="gt" style="margin-top:12px"><span id="tm"></span></div><div class="pbar"><i id="tb"></i></div></div>
-  <div class="msgs" id="msgs"></div>
-  <div class="chips">${["Explica de outro jeito","Dá um exemplo","Me testa","Faz um resumo"].map(c=>`<button type="button" class="ghost chip2">${c}</button>`).join("")}</div>
-  <form id="cf" class="cf"><button type="button" class="ghost" id="mic" aria-label="Falar">🎤</button><input id="ci" placeholder="Escreva ou fale com o professor" autocomplete="off"><button class="alt" type="submit" id="cs">Enviar</button></form>
+  app.innerHTML=`<div class="cx-head"><button type="button" class="cx-ic" id="back" aria-label="Voltar">‹</button><div class="cx-av">${l.p.charAt(0)}</div><div class="cx-who"><b>Prof. ${l.p}</b><span>${l.t}</span></div><button type="button" class="cx-ic" id="vz" aria-label="Voz do professor"></button></div>
+  <div class="cx-time"><span id="tm"></span><div class="cx-bar"><i id="tb"></i></div></div>
+  <div class="msgs cx-msgs" id="msgs"></div>
+  <div class="chips cx-chips">${["Explica de outro jeito","Dá um exemplo","Me testa","Faz um resumo"].map(c=>`<button type="button" class="chip2 cx-chip">${c}</button>`).join("")}</div>
+  <form id="cf" class="cx-form"><button type="button" class="cx-mic" id="mic" aria-label="Falar">🎤</button><input id="ci" placeholder="Pergunte ao professor..." autocomplete="off"><button class="cx-send" type="submit" id="cs" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12l-11.7 1.9z"/></svg></button></form>
   <div class="err" id="ce" role="alert"></div>`;
-  const vz=()=>{$("#vz").textContent=S.voz===false?"🔇 Ativar voz":"🔊 Silenciar voz"};vz();
+  const vz=()=>{$("#vz").textContent=S.voz===false?"🔇":"🔊";$("#vz").title=S.voz===false?"Ativar voz":"Silenciar voz"};vz();
   $("#vz").onclick=()=>{S.voz=S.voz===false;save();vz();if(S.voz===false){vaStop();try{speechSynthesis.cancel()}catch(e){}}};
   const bestVoice=()=>{const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^pt[-_]BR/i.test(v.lang)||/portugu[eê]s.*brasil|portuguese.*brazil/i.test(v.name));if(!vs.length)return null;const sc=v=>{const n=v.name;let p=0;if(/natural|neural|online/i.test(n))p+=100;if(/premium|enhanced|aprimorad/i.test(n))p+=80;if(/google/i.test(n))p+=60;if(/francisca|antonio|thalita|luciana|felipe|fernanda|vit[oó]ria/i.test(n))p+=30;if(!v.localService)p+=5;return p};return vs.sort((a,b)=>sc(b)-sc(a))[0]};
   const clean=t=>String(t).replace(/[*_#`~>]+/g," ").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim();
@@ -759,8 +781,10 @@ function aula(i){
     sayTTS(t)};
   const sayTTS=t=>{if(S.voz===false||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const my=window.__tts=(window.__tts||0)+1;const v=bestVoice();const it=(clean(t).match(/[^.!?,;:\n]+[.!?,;:]*/g)||[]).map(x=>x.trim()).filter(Boolean);let i=0;const next=()=>{if(my!==window.__tts||S.voz===false||i>=it.length)return;const x=it[i++];const u=new SpeechSynthesisUtterance(x);u.lang="pt-BR";if(v)u.voice=v;u.rate=1.0;u.pitch=1.05;const gap=/[.!?]$/.test(x)?520:/[,;:]$/.test(x)?280:120;let ok=false;const go=()=>{if(ok)return;ok=true;setTimeout(next,gap)};u.onend=go;u.onerror=go;speechSynthesis.speak(u)};next()}catch(e){}};
   try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-  const draw=()=>{const m=$("#msgs");m.innerHTML="";H.forEach(x=>{const d=document.createElement("div");d.className="msg "+x.r;d.textContent=x.t;m.appendChild(d)});window.scrollTo(0,document.body.scrollHeight)};
-  const upd=()=>{const r=left();$("#tm").textContent=r>0?"⏱️ Tempo de hoje: "+mmss(r)+" restantes":"Seus "+plan().min+" minutos de hoje acabaram.";$("#tb").style.width=((LIM()-r)*100/LIM())+"%";if(r<=0&&S.plano!=="familia"&&!$("#up2")){$("#ce").innerHTML='<button class="alt sm" id="up2">⚡ Fazer upgrade para estudar mais</button>';$("#up2").onclick=goPlanos}$("#ci").disabled=$("#cs").disabled=r<=0};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]);
+  const fmt=s=>esc(s).replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/\*([^*\n]+)\*/g,"<b>$1</b>").replace(/^#+\s*/gm,"").replace(/^\s*[-*•]\s+/gm,"• ");
+  const draw=()=>{const m=$("#msgs");m.innerHTML="";H.forEach(x=>{if(x.r==="a"&&x.t==="..."){const d=document.createElement("div");d.className="msg a cx-typing";d.innerHTML="<i></i><i></i><i></i>";m.appendChild(d);return}const ps=x.r==="a"?String(x.t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean):[x.t];(ps.length?ps:[""]).forEach(p=>{const d=document.createElement("div");d.className="msg "+x.r;if(x.r==="a")d.innerHTML=fmt(p);else d.textContent=p;m.appendChild(d)})});window.scrollTo(0,document.body.scrollHeight)};
+  const upd=()=>{const r=left();$("#tm").textContent=r>0?"⏱️ "+mmss(r)+" restantes hoje":"Seus "+plan().min+" minutos de hoje acabaram.";$("#tb").style.width=((LIM()-r)*100/LIM())+"%";if(r<=0&&S.plano!=="familia"&&!$("#up2")){$("#ce").innerHTML='<button class="alt sm" id="up2">⚡ Fazer upgrade para estudar mais</button>';$("#up2").onclick=goPlanos}$("#ci").disabled=$("#cs").disabled=r<=0};
   draw();upd();clearInterval(tmr);
   tmr=setInterval(()=>{if(document.hidden||left()<=0){upd();return}S.us++;S.m[i]=(S.m[i]||0)+1;if(!S.dl.includes(day()))S.dl.push(day());if(S.m[i]===600&&!S.done.includes(i)){S.done.push(i);S.xp+=50;toast("🎉 Aula concluída! +50 XP");H.push({r:"s",t:"Aula concluída! +50 XP"});draw()}if(S.us%10===0)save();upd()},1000);
   $("#back").onclick=()=>{stop();save();intro(i);window.scrollTo(0,0)};

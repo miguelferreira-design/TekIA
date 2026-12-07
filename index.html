@@ -820,13 +820,13 @@ function aula(i){
       }else{
         const ses=sb&&(await sb.auth.getSession()).data.session;if(!ses)throw{code:"auth"};
         const res=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token},body:JSON.stringify({prof:l.p,mat:l.t,ideia:l.x,hist:H.slice(0,-1).filter(x=>x.r!=="s").slice(-12).map(x=>({r:x.r,t:x.t}))})});
-        if(res.status===404)throw{code:"none"};if(res.status===429)throw{code:"rate_limited"};if(!res.ok)throw{code:"err"};
+        if(res.status===404)throw{code:"none"};if(res.status===403)throw{code:"tempo"};if(res.status===429)throw{code:"rate_limited"};if(!res.ok)throw{code:"err"};
         txt=(await res.json()).text;
       }
       H[H.length-1].t=txt;say(txt);
     }catch(x){
       H.pop();
-      $("#ce").textContent=x&&x.code==="not_granted"?"Permita o acesso para conversar com o professor.":x&&x.code==="rate_limited"?"Muita gente usando agora. Tente de novo em instantes.":x&&x.code==="none"?"O professor IA ainda não está ligado.":"Não consegui responder. Envie a mensagem de novo.";
+      $("#ce").textContent=x&&x.code==="tempo"?"Seus minutos de hoje acabaram. Volte amanhã ou faça upgrade para estudar mais.":x&&x.code==="not_granted"?"Permita o acesso para conversar com o professor.":x&&x.code==="rate_limited"?"Muita gente usando agora. Tente de novo em instantes.":x&&x.code==="none"?"O professor IA ainda não está ligado.":"Não consegui responder. Envie a mensagem de novo.";
     }
     busy=false;if(H.length>30)H.splice(0,H.length-30);save();draw();
   };
